@@ -1,0 +1,8 @@
+{
+  "name": "TalentCrest — Enterprise Management ERP & Business Software Suite",
+  "description": "All-in-one enterprise management ERP unifying HR, WPS payroll, Labour Law No. 14 compliance, assets, procurement, multi-currency QAR finance, fleet, self-service portal, and specialized vertical software.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

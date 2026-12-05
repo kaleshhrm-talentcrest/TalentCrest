@@ -1,0 +1,645 @@
+import { useState, type FormEvent } from 'react';
+import { Check, CheckCircle2, Copy, Loader2, Mail, MapPin, Phone } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
+import { ERP_CATEGORIES, VERTICAL_SOLUTIONS } from '../data/erpData';
+
+interface DemoQuoteSectionProps {
+  selectedCoreModules: string[];
+  onToggleCoreModule: (id: string) => void;
+  onSelectAllCoreModules: () => void;
+  selectedVerticals: string[];
+  onToggleVertical: (id: string) => void;
+  country: string;
+  onCountryChange: (country: string) => void;
+  currency: string;
+  onCurrencyChange: (currency: string) => void;
+}
+
+interface ProposalReceipt {
+  referenceId: string;
+  submittedAt: string;
+  companyName: string;
+  contactName: string;
+  workEmail: string;
+  phone: string;
+  country: string;
+  industry: string;
+  teamSize: string;
+  currency: string;
+  deployment: string;
+  coreModules: string[];
+  verticalSolutions: string[];
+  recommendedEdition: string;
+  estimatedRolloutWeeks: number;
+  phases: Array<{ phase: string; window: string; focus: string }>;
+}
+
+const COUNTRIES = ['Qatar', 'UAE', 'Kuwait', 'Oman', 'India', 'Other'];
+const TEAM_SIZES = ['1–50', '51–200', '201–500', '500+'];
+const CURRENCIES = ['QAR', 'AED', 'KWD', 'OMR', 'INR', 'SAR', 'USD'];
+const DEPLOYMENTS = ['Cloud SaaS', 'Private Cloud / On-Premise'];
+
+const DEMO_BG_IMAGE = '/src/assets/images/hr_onboarding_meeting_1796412279989.jpg';
+
+export function DemoQuoteSection({
+  selectedCoreModules,
+  onToggleCoreModule,
+  onSelectAllCoreModules,
+  selectedVerticals,
+  onToggleVertical,
+  country,
+  onCountryChange,
+  currency,
+  onCurrencyChange,
+}: DemoQuoteSectionProps) {
+  const [companyName, setCompanyName] = useState('');
+  const [contactName, setContactName] = useState('');
+  const [workEmail, setWorkEmail] = useState('');
+  const [phone, setPhone] = useState('');
+  const [industry, setIndustry] = useState('Contracting & Manpower');
+  const [teamSize, setTeamSize] = useState('51–200');
+  const [deployment, setDeployment] = useState('Cloud SaaS');
+  const [notes, setNotes] = useState('');
+
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [receipt, setReceipt] = useState<ProposalReceipt | null>(null);
+  const [emailDelivered, setEmailDelivered] = useState<boolean | null>(null);
+  const [copied, setCopied] = useState(false);
+  const [bgFailed, setBgFailed] = useState(false);
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    setErrorMessage(null);
+
+    if (selectedCoreModules.length === 0 && selectedVerticals.length === 0) {
+      setErrorMessage('Please select at least one Core ERP Suite or Specialized Software Solution.');
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const response = await fetch('/api/demo-requests', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          companyName,
+          contactName,
+          workEmail,
+          phone,
+          country,
+          industry,
+          teamSize,
+          currency,
+          deployment,
+          coreModules: selectedCoreModules,
+          verticalSolutions: selectedVerticals,
+          notes,
+        }),
+      });
+
+      const payload = (await response.json()) as {
+        error?: string;
+        emailDelivered?: boolean;
+        receipt?: ProposalReceipt;
+      };
+
+      if (!response.ok || !payload.receipt) {
+        setErrorMessage(payload.error ?? 'Unable to process request. Please check your entries.');
+        return;
+      }
+
+      setEmailDelivered(Boolean(payload.emailDelivered));
+      setReceipt(payload.receipt);
+    } catch {
+      setErrorMessage('Network error while generating your proposal. Please retry.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleCopySummary = async () => {
+    if (!receipt) return;
+    const coreNames = receipt.coreModules
+      .map((id) => ERP_CATEGORIES.find((c) => c.id === id)?.name ?? id)
+      .join(', ');
+    const verticalNames = receipt.verticalSolutions
+      .map((id) => VERTICAL_SOLUTIONS.find((v) => v.id === id)?.name ?? id)
+      .join(', ');
+
+    const text = [
+      `TalentCrest ERP Proposal Brief — Ref: ${receipt.referenceId}`,
+      `Company: ${receipt.companyName} (${receipt.country} · ${receipt.teamSize} Staff · ${receipt.currency})`,
+      `Edition: ${receipt.recommendedEdition} (${receipt.deployment})`,
+      `Estimated Rollout: ${receipt.estimatedRolloutWeeks} Weeks`,
+      `Core ERP Suites: ${coreNames || 'None'}`,
+      `Specialized Solutions: ${verticalNames || 'None'}`,
+    ].join('\n');
+
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      // Clipboard may be blocked in restricted iframes; silently ignore
+    }
+  };
+
+  return (
+    <section
+      id="demo-form"
+      className="relative overflow-hidden py-16 sm:py-20 bg-slate-950 text-slate-100"
+    >
+      {/* Crisp HR consultation & onboarding background subtly visible behind dark slate glass */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-slate-950">
+        {!bgFailed && (
+          <img
+            src={DEMO_BG_IMAGE}
+            alt="HR specialist conducting an enterprise onboarding session"
+            referrerPolicy="no-referrer"
+            onError={() => setBgFailed(true)}
+            className="w-full h-full object-cover object-center opacity-45"
+          />
+        )}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(2, 6, 23, 0.76) 0%, rgba(2, 6, 23, 0.50) 50%, rgba(2, 6, 23, 0.82) 100%)',
+          }}
+        />
+      </div>
+
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div className="max-w-2xl">
+            <p className="text-sm font-semibold text-cyan-400">
+              Interactive Demo &amp; Quote Request
+            </p>
+            <h2
+              className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-white"
+              style={{ textWrap: 'balance' }}
+            >
+              Configure Your Suite &amp; Receive an Instant Rollout Brief
+            </h2>
+            <p className="mt-3 text-base text-slate-300 leading-relaxed">
+              Select the Core ERP modules and specialized software products your organization requires.
+              Submit your details for an immediate tailored architecture summary and live walkthrough booking.
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-slate-800 bg-[#081523]/90 backdrop-blur-xs px-5 py-4 flex flex-col gap-3 shrink-0">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+              <a
+                href="tel:+97477299495"
+                className="inline-flex items-center gap-2.5 text-sm font-semibold text-white hover:text-cyan-300 transition-colors whitespace-nowrap"
+              >
+                <Phone className="w-4 h-4 text-cyan-400 shrink-0" />
+                <span className="font-mono tabular-nums">+974 7729 9495</span>
+              </a>
+              <span className="hidden sm:inline text-slate-700" aria-hidden="true">
+                |
+              </span>
+              <a
+                href="mailto:hr@aljameh.com"
+                className="inline-flex items-center gap-2.5 text-sm font-semibold text-white hover:text-cyan-300 transition-colors whitespace-nowrap"
+              >
+                <Mail className="w-4 h-4 text-indigo-400 shrink-0" />
+                <span>hr@aljameh.com</span>
+              </a>
+            </div>
+            <p className="inline-flex items-start gap-2 text-xs text-slate-300">
+              <MapPin className="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5" />
+              <span>Al Qamra Holding Building, Floor 7, Office 3, Al Sadd, Doha</span>
+            </p>
+          </div>
+        </div>
+
+        <AnimatePresence mode="wait">
+        {receipt ? (
+          <motion.div
+            key="receipt"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-10 rounded-2xl border border-emerald-500/40 bg-[#081523]/92 backdrop-blur-xs p-6 sm:p-8"
+          >
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+              <div className="flex items-start gap-3">
+                <CheckCircle2 className="w-6 h-6 text-emerald-400 shrink-0 mt-0.5" />
+                <div>
+                  <p className="text-xs font-mono font-semibold text-emerald-300 tabular-nums">
+                    Confirmation Reference: {receipt.referenceId}
+                  </p>
+                  <h3 className="mt-1 font-display text-2xl font-bold text-white">
+                    Tailored ERP Summary for {receipt.companyName}
+                  </h3>
+                  <p className="mt-1 text-sm text-slate-300">
+                    Prepared for {receipt.contactName} ({receipt.workEmail}) <span aria-hidden="true">·</span>{' '}
+                    {receipt.country} <span aria-hidden="true">·</span> {receipt.teamSize} Staff{' '}
+                    <span aria-hidden="true">·</span> {receipt.currency} Ledger
+                  </p>
+                  <p className={`mt-1.5 text-xs ${emailDelivered ? 'text-emerald-300' : 'text-amber-300'}`}>
+                    {emailDelivered
+                      ? 'Our demo desk has been notified by email and will contact you shortly.'
+                      : 'Proposal reference recorded. For immediate priority scheduling, call +974 7729 9495 or email hr@aljameh.com.'}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 shrink-0">
+                <button
+                  type="button"
+                  onClick={handleCopySummary}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-slate-200 bg-slate-900 border border-slate-700 hover:bg-slate-800 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copied ? 'Copied Brief' : 'Copy Summary'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setReceipt(null)}
+                  className="px-4 py-2 text-xs font-bold text-slate-950 bg-cyan-400 hover:bg-cyan-300 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  Modify Scope
+                </button>
+              </div>
+            </div>
+
+            <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="bg-slate-900/90 border border-slate-800 rounded-xl p-4">
+                <p className="text-xs text-slate-400">Recommended Edition</p>
+                <p className="mt-1 font-display text-base font-bold text-white">
+                  {receipt.recommendedEdition}
+                </p>
+                <p className="mt-1 text-xs text-slate-300">{receipt.deployment}</p>
+              </div>
+              <div className="bg-slate-900/90 border border-slate-800 rounded-xl p-4">
+                <p className="text-xs text-slate-400">Estimated Go-Live Timeline</p>
+                <p className="mt-1 font-display text-2xl font-extrabold text-indigo-300 tabular-nums">
+                  {receipt.estimatedRolloutWeeks} Weeks
+                </p>
+                <p className="mt-1 text-xs text-slate-300">Includes data migration &amp; UAT</p>
+              </div>
+              <div className="bg-slate-900/90 border border-slate-800 rounded-xl p-4">
+                <p className="text-xs text-slate-400">Configured Scope</p>
+                <p className="mt-1 font-display text-2xl font-extrabold text-cyan-300 tabular-nums">
+                  {receipt.coreModules.length} Core · {receipt.verticalSolutions.length} Vertical
+                </p>
+                <p className="mt-1 text-xs text-slate-300">Unified employee &amp; ledger DB</p>
+              </div>
+            </div>
+
+            <div className="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div className="bg-slate-900/90 border border-slate-800 rounded-xl p-5">
+                <h4 className="text-sm font-bold text-white">Proposed Rollout Roadmap</h4>
+                <div className="mt-4 space-y-3">
+                  {receipt.phases.map((p) => (
+                    <div key={p.phase} className="pb-3 border-b border-slate-800 last:border-0 last:pb-0">
+                      <div className="flex items-center justify-between text-xs font-semibold">
+                        <span className="text-cyan-300">{p.phase}</span>
+                        <span className="font-mono text-slate-400 tabular-nums">{p.window}</span>
+                      </div>
+                      <p className="mt-1 text-xs text-slate-300">{p.focus}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="bg-slate-900/90 border border-slate-800 rounded-xl p-5">
+                <h4 className="text-sm font-bold text-white">Selected Modules &amp; Solutions</h4>
+                <div className="mt-3 space-y-3 text-xs">
+                  <div>
+                    <p className="font-semibold text-slate-200">Core ERP Modules ({receipt.coreModules.length})</p>
+                    <p className="mt-1 text-slate-400 leading-relaxed">
+                      {receipt.coreModules.length > 0
+                        ? receipt.coreModules
+                            .map((id) => ERP_CATEGORIES.find((c) => c.id === id)?.name ?? id)
+                            .join(' · ')
+                        : 'None selected'}
+                    </p>
+                  </div>
+                  <div className="pt-3 border-t border-slate-800">
+                    <p className="font-semibold text-slate-200">
+                      Specialized Vertical Software ({receipt.verticalSolutions.length})
+                    </p>
+                    <p className="mt-1 text-slate-400 leading-relaxed">
+                      {receipt.verticalSolutions.length > 0
+                        ? receipt.verticalSolutions
+                            .map((id) => VERTICAL_SOLUTIONS.find((v) => v.id === id)?.name ?? id)
+                            .join(' · ')
+                        : 'None selected'}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        ) : (
+          <motion.div
+            key="form-grid"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
+          >
+            {/* Left Column: Scope Selector */}
+            <div className="lg:col-span-7 space-y-6">
+              <div className="rounded-2xl border border-slate-800 bg-[#081523]/88 backdrop-blur-xs p-6">
+                <div className="flex items-center justify-between gap-4 pb-4 border-b border-slate-800">
+                  <div>
+                    <h3 className="font-display text-lg font-bold text-white">
+                      01. Core ERP Suites ({selectedCoreModules.length}/12)
+                    </h3>
+                    <p className="text-xs text-slate-400">
+                      Select the core operational departments to activate
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={onSelectAllCoreModules}
+                    className="px-3 py-1.5 text-xs font-semibold text-cyan-300 bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    Select All 12
+                  </button>
+                </div>
+
+                <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
+                  {ERP_CATEGORIES.map((cat) => {
+                    const checked = selectedCoreModules.includes(cat.id);
+                    return (
+                      <motion.button
+                        key={cat.id}
+                        type="button"
+                        whileHover={{ y: -2 }}
+                        whileTap={{ scale: 0.98 }}
+                        onClick={() => onToggleCoreModule(cat.id)}
+                        aria-pressed={checked}
+                        className={`px-3 py-2.5 rounded-xl border text-left flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                          checked
+                            ? 'bg-indigo-500/15 border-indigo-400 text-white shadow-xs'
+                            : 'bg-slate-900/75 border-slate-800 text-slate-300 hover:border-slate-700 hover:text-white'
+                        }`}
+                      >
+                        <span className="text-xs font-semibold truncate">{cat.name}</span>
+                        <span
+                          className={`w-4 h-4 rounded flex items-center justify-center shrink-0 ${
+                            checked ? 'bg-indigo-500 text-white' : 'border border-slate-600 bg-slate-950'
+                          }`}
+                        >
+                          {checked && <Check className="w-3 h-3" />}
+                        </span>
+                      </motion.button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-slate-800 bg-[#081523]/88 backdrop-blur-xs p-6">
+                <div className="pb-4 border-b border-slate-800">
+                  <h3 className="font-display text-lg font-bold text-white">
+                    02. Specialized Vertical Software ({selectedVerticals.length}/{VERTICAL_SOLUTIONS.length})
+                  </h3>
+                  <p className="text-xs text-slate-400">
+                    Add industry solutions or TallyPrime integration
+                  </p>
+                </div>
+
+                <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {VERTICAL_SOLUTIONS.map((sol) => {
+                    const checked = selectedVerticals.includes(sol.id);
+                    return (
+                      <motion.button
+                        key={sol.id}
+                        type="button"
+                        whileHover={{ y: -2 }}
+                        whileTap={{ scale: 0.98 }}
+                        onClick={() => onToggleVertical(sol.id)}
+                        aria-pressed={checked}
+                        className={`px-3.5 py-2.5 rounded-xl border text-left flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                          checked
+                            ? 'bg-cyan-500/15 border-cyan-400 text-white shadow-xs'
+                            : 'bg-slate-900/75 border-slate-800 text-slate-300 hover:border-slate-700 hover:text-white'
+                        }`}
+                      >
+                        <span className="text-xs font-semibold truncate">{sol.name}</span>
+                        <span
+                          className={`w-4 h-4 rounded flex items-center justify-center shrink-0 ${
+                            checked ? 'bg-cyan-400 text-slate-950' : 'border border-slate-600 bg-slate-950'
+                          }`}
+                        >
+                          {checked && <Check className="w-3 h-3" />}
+                        </span>
+                      </motion.button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column: Company Details Form */}
+            <form
+              onSubmit={handleSubmit}
+              className="lg:col-span-5 rounded-2xl border border-slate-800 bg-[#081523]/92 backdrop-blur-xs p-6 sm:p-7 shadow-2xl space-y-4"
+            >
+              <div className="pb-3 border-b border-slate-800">
+                <h3 className="font-display text-lg font-bold text-white">
+                  03. Company &amp; Deployment Details
+                </h3>
+                <p className="text-xs text-slate-400 mt-0.5">
+                  Instant summary generated on submission
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label className="block">
+                  <span className="text-xs font-semibold text-slate-200">Company Name *</span>
+                  <input
+                    type="text"
+                    required
+                    value={companyName}
+                    onChange={(e) => setCompanyName(e.target.value)}
+                    placeholder="Gulf Horizon Trading W.L.L."
+                    className="mt-1 w-full px-3 py-2 text-sm bg-slate-900/90 border border-slate-700 rounded-xl text-white placeholder:text-slate-500 focus:outline-none focus:bg-slate-900 focus:border-cyan-400"
+                  />
+                </label>
+
+                <label className="block">
+                  <span className="text-xs font-semibold text-slate-200">Your Name *</span>
+                  <input
+                    type="text"
+                    required
+                    value={contactName}
+                    onChange={(e) => setContactName(e.target.value)}
+                    placeholder="Tariq Al-Mansoori"
+                    className="mt-1 w-full px-3 py-2 text-sm bg-slate-900/90 border border-slate-700 rounded-xl text-white placeholder:text-slate-500 focus:outline-none focus:bg-slate-900 focus:border-cyan-400"
+                  />
+                </label>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label className="block">
+                  <span className="text-xs font-semibold text-slate-200">Work Email *</span>
+                  <input
+                    type="email"
+                    required
+                    value={workEmail}
+                    onChange={(e) => setWorkEmail(e.target.value)}
+                    placeholder="ops@company.qa"
+                    className="mt-1 w-full px-3 py-2 text-sm bg-slate-900/90 border border-slate-700 rounded-xl text-white placeholder:text-slate-500 focus:outline-none focus:bg-slate-900 focus:border-cyan-400"
+                  />
+                </label>
+
+                <label className="block">
+                  <span className="text-xs font-semibold text-slate-200">Phone / WhatsApp *</span>
+                  <input
+                    type="tel"
+                    required
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="+974 5512 3456"
+                    className="mt-1 w-full px-3 py-2 text-sm bg-slate-900/90 border border-slate-700 rounded-xl text-white placeholder:text-slate-500 focus:outline-none focus:bg-slate-900 focus:border-cyan-400"
+                  />
+                </label>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label className="block">
+                  <span className="text-xs font-semibold text-slate-200">Country / Location</span>
+                  <select
+                    value={country}
+                    onChange={(e) => {
+                      const nextCountry = e.target.value;
+                      onCountryChange(nextCountry);
+                      const currencyMap: Record<string, string> = {
+                        Qatar: 'QAR',
+                        UAE: 'AED',
+                        Kuwait: 'KWD',
+                        Oman: 'OMR',
+                        India: 'INR',
+                      };
+                      if (currencyMap[nextCountry]) {
+                        onCurrencyChange(currencyMap[nextCountry]);
+                      }
+                    }}
+                    className="mt-1 w-full px-3 py-2 text-sm bg-slate-900/90 border border-slate-700 rounded-xl text-white [color-scheme:dark] focus:outline-none focus:bg-slate-900 focus:border-cyan-400"
+                  >
+                    {COUNTRIES.map((c) => (
+                      <option key={c} value={c}>
+                        {c === 'Other' ? 'Other International' : c}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+
+                <label className="block">
+                  <span className="text-xs font-semibold text-slate-200">Primary Industry</span>
+                  <select
+                    value={industry}
+                    onChange={(e) => setIndustry(e.target.value)}
+                    className="mt-1 w-full px-3 py-2 text-sm bg-slate-900/90 border border-slate-700 rounded-xl text-white [color-scheme:dark] focus:outline-none focus:bg-slate-900 focus:border-cyan-400"
+                  >
+                    <option>Contracting &amp; Manpower</option>
+                    <option>Trading &amp; Distribution</option>
+                    <option>Automotive Workshop &amp; Garage</option>
+                    <option>Real Estate &amp; Facility Management</option>
+                    <option>Recruitment &amp; HR Services</option>
+                    <option>Multi-Division Holding Group</option>
+                  </select>
+                </label>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <label className="block">
+                  <span className="text-xs font-semibold text-slate-200">Team Size</span>
+                  <select
+                    value={teamSize}
+                    onChange={(e) => setTeamSize(e.target.value)}
+                    className="mt-1 w-full px-3 py-2 text-sm bg-slate-900/90 border border-slate-700 rounded-xl text-white [color-scheme:dark] focus:outline-none focus:bg-slate-900 focus:border-cyan-400"
+                  >
+                    {TEAM_SIZES.map((size) => (
+                      <option key={size} value={size}>
+                        {size} Staff
+                      </option>
+                    ))}
+                  </select>
+                </label>
+
+                <label className="block">
+                  <span className="text-xs font-semibold text-slate-200">Base Currency</span>
+                  <select
+                    value={currency}
+                    onChange={(e) => onCurrencyChange(e.target.value)}
+                    className="mt-1 w-full px-3 py-2 text-sm bg-slate-900/90 border border-slate-700 rounded-xl text-white [color-scheme:dark] focus:outline-none focus:bg-slate-900 focus:border-cyan-400"
+                  >
+                    {CURRENCIES.map((cur) => (
+                      <option key={cur} value={cur}>
+                        {cur}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+
+              <div>
+                <span className="text-xs font-semibold text-slate-200">Preferred Deployment</span>
+                <div className="mt-1.5 grid grid-cols-2 gap-2">
+                  {DEPLOYMENTS.map((dep) => (
+                    <button
+                      key={dep}
+                      type="button"
+                      onClick={() => setDeployment(dep)}
+                      className={`px-3 py-2 text-xs font-semibold rounded-xl border transition-colors cursor-pointer ${
+                        deployment === dep
+                          ? 'bg-cyan-500/15 border-cyan-400 text-cyan-200'
+                          : 'bg-slate-900/75 border-slate-800 text-slate-300 hover:border-slate-700'
+                      }`}
+                    >
+                      {dep}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <label className="block">
+                <span className="text-xs font-semibold text-slate-200">
+                  Specific Integration or Workflow Notes (Optional)
+                </span>
+                <textarea
+                  rows={2}
+                  value={notes}
+                  onChange={(e) => setNotes(e.target.value)}
+                  placeholder="E.g., TallyPrime voucher sync, biometric device count, custom approval hierarchy..."
+                  className="mt-1 w-full px-3 py-2 text-sm bg-slate-900/90 border border-slate-700 rounded-xl text-white placeholder:text-slate-500 focus:outline-none focus:bg-slate-900 focus:border-cyan-400"
+                />
+              </label>
+
+              {errorMessage && (
+                <div
+                  role="alert"
+                  className="p-3 rounded-xl bg-rose-500/15 border border-rose-500/40 text-xs font-medium text-rose-200"
+                >
+                  {errorMessage}
+                </div>
+              )}
+
+              <motion.button
+                type="submit"
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                disabled={submitting}
+                className="w-full py-3 px-5 text-sm font-bold text-slate-950 bg-cyan-400 hover:bg-cyan-300 disabled:opacity-60 rounded-xl shadow-lg shadow-cyan-500/20 transition-colors flex items-center justify-center gap-2 cursor-pointer"
+              >
+                {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
+                {submitting ? 'Generating Tailored Brief...' : 'Generate Tailored Proposal & Book Demo'}
+              </motion.button>
+            </form>
+          </motion.div>
+        )}
+        </AnimatePresence>
+      </div>
+    </section>
+  );
+}
