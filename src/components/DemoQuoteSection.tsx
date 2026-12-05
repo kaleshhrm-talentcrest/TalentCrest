@@ -68,51 +68,209 @@ export function DemoQuoteSection({
   const [copied, setCopied] = useState(false);
   const [bgFailed, setBgFailed] = useState(false);
 
+  const buildProposalText = (r: ProposalReceipt) => {
+    const coreNames = r.coreModules
+      .map((id) => ERP_CATEGORIES.find((c) => c.id === id)?.name ?? id)
+      .join(', ');
+    const verticalNames = r.verticalSolutions
+      .map((id) => VERTICAL_SOLUTIONS.find((v) => v.id === id)?.name ?? id)
+      .join(', ');
+
+    return [
+      `TalentCrest ERP Proposal Brief — Ref: ${r.referenceId}`,
+      `Company: ${r.companyName} (${r.country} · ${r.teamSize} Staff · ${r.currency})`,
+      `Contact: ${r.contactName} | ${r.workEmail} | ${r.phone}`,
+      `Edition: ${r.recommendedEdition} (${r.deployment})`,
+      `Estimated Rollout: ${r.estimatedRolloutWeeks} Weeks`,
+      `Core ERP Suites: ${coreNames || 'None'}`,
+      `Specialized Solutions: ${verticalNames || 'None'}`,
+      notes.trim() ? `Notes: ${notes.trim()}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
+  };
+
+  const buildFallbackReceipt = (): ProposalReceipt => {
+    const totalScope = selectedCoreModules.length + selectedVerticals.length;
+    const hasCustom = selectedVerticals.includes('customised');
+    const hasTally = selectedVerticals.includes('tallyprime');
+    const hasCompliance =
+      selectedCoreModules.includes('compliance') || selectedCoreModules.includes('payroll');
+
+    let baseWeeks = 2;
+    if (totalScope >= 5) baseWeeks += 1;
+    if (totalScope >= 9) baseWeeks += 1;
+    if (teamSize === '201–500' || teamSize === '500+') baseWeeks += 1;
+    if (hasCustom) baseWeeks += 2;
+    if (deployment === 'Private Cloud / On-Premise') baseWeeks += 1;
+
+    const recommendedEdition =
+      hasCustom || selectedVerticals.length >= 2 || teamSize === '500+'
+        ? 'Enterprise Suite + Tailored Vertical Bundle'
+        : selectedVerticals.length === 1 || selectedCoreModules.length >= 5
+          ? 'Growth Unified ERP Edition'
+          : 'Core Operations Starter';
+
+    const refSuffix = Math.random().toString(16).slice(2, 8).toUpperCase().padEnd(6, '0');
+
+    return {
+      referenceId: `TC-${refSuffix}`,
+      submittedAt: new Date().toISOString(),
+      companyName: companyName.trim(),
+      contactName: contactName.trim(),
+      workEmail: workEmail.trim().toLowerCase(),
+      phone: phone.trim(),
+      country,
+      industry,
+      teamSize,
+      currency,
+      deployment,
+      coreModules: [...selectedCoreModules],
+      verticalSolutions: [...selectedVerticals],
+      recommendedEdition,
+      estimatedRolloutWeeks: baseWeeks,
+      phases: [
+        {
+          phase: 'Phase 01',
+          window: 'Week 1',
+          focus: `Tenant provisioning (${deployment}), role permissions, and organization chart import`,
+        },
+        {
+          phase: 'Phase 02',
+          window: baseWeeks <= 3 ? 'Week 2' : 'Weeks 2–3',
+          focus: [
+            hasCompliance
+              ? 'WPS payroll rules & Labour Law No. 14 EOSB setup'
+              : 'Core workflow configuration',
+            hasTally
+              ? 'TallyPrime bidirectional ledger & voucher mapping'
+              : 'Opening balances & vendor/asset registers',
+          ].join(' · '),
+        },
+        {
+          phase: 'Phase 03',
+          window: `Week ${baseWeeks}`,
+          focus: `${selectedVerticals.length > 0 ? 'Vertical solution UAT, ' : ''}team onboarding, and production go-live`,
+        },
+      ],
+    };
+  };
+
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setErrorMessage(null);
 
+    const trimmedCompany = companyName.trim();
+    const trimmedContact = contactName.trim();
+    const trimmedEmail = workEmail.trim().toLowerCase();
+    const trimmedPhone = phone.trim();
+
+    if (trimmedCompany.length < 2) {
+      setErrorMessage('Please enter your company name.');
+      return;
+    }
+    if (trimmedContact.length < 2) {
+      setErrorMessage('Please enter your contact name.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      setErrorMessage('Please provide a valid work email address.');
+      return;
+    }
+    if (trimmedPhone.length < 6) {
+      setErrorMessage('Please enter a valid phone or WhatsApp number.');
+      return;
+    }
     if (selectedCoreModules.length === 0 && selectedVerticals.length === 0) {
       setErrorMessage('Please select at least one Core ERP Suite or Specialized Software Solution.');
       return;
     }
 
+    const requestBody = JSON.stringify({
+      companyName: trimmedCompany,
+      contactName: trimmedContact,
+      workEmail: trimmedEmail,
+      phone: trimmedPhone,
+      country,
+      industry,
+      teamSize,
+      currency,
+      deployment,
+      coreModules: selectedCoreModules,
+      verticalSolutions: selectedVerticals,
+      notes: notes.trim(),
+    });
+
+    const postDemoRequest = async () => {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 12000);
+      try {
+        return await fetch('/api/demo-requests', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: requestBody,
+          signal: controller.signal,
+        });
+      } finally {
+        clearTimeout(timer);
+      }
+    };
+
     setSubmitting(true);
     try {
-      const response = await fetch('/api/demo-requests', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          companyName,
-          contactName,
-          workEmail,
-          phone,
-          country,
-          industry,
-          teamSize,
-          currency,
-          deployment,
-          coreModules: selectedCoreModules,
-          verticalSolutions: selectedVerticals,
-          notes,
-        }),
-      });
+      let response: Response;
+      try {
+        response = await postDemoRequest();
+      } catch {
+        await new Promise((resolve) => setTimeout(resolve, 500));
+        response = await postDemoRequest();
+      }
 
-      const payload = (await response.json()) as {
+      if (response.status >= 500) {
+        await new Promise((resolve) => setTimeout(resolve, 500));
+        response = await postDemoRequest();
+      }
+
+      const rawText = await response.text();
+      let payload: {
         error?: string;
         emailDelivered?: boolean;
         receipt?: ProposalReceipt;
-      };
+      } | null = null;
 
-      if (!response.ok || !payload.receipt) {
+      if (rawText) {
+        try {
+          payload = JSON.parse(rawText) as {
+            error?: string;
+            emailDelivered?: boolean;
+            receipt?: ProposalReceipt;
+          };
+        } catch {
+          payload = null;
+        }
+      }
+
+      if (payload && response.status >= 400 && response.status < 500) {
         setErrorMessage(payload.error ?? 'Unable to process request. Please check your entries.');
         return;
       }
 
-      setEmailDelivered(Boolean(payload.emailDelivered));
-      setReceipt(payload.receipt);
+      if (response.ok && payload?.receipt) {
+        setEmailDelivered(Boolean(payload.emailDelivered));
+        setReceipt(payload.receipt);
+        return;
+      }
+
+      // If endpoint is unreachable/non-JSON (e.g., static preview hosting), generate the proposal brief locally
+      setEmailDelivered(false);
+      setReceipt(buildFallbackReceipt());
     } catch {
-      setErrorMessage('Network error while generating your proposal. Please retry.');
+      setEmailDelivered(false);
+      setReceipt(buildFallbackReceipt());
     } finally {
       setSubmitting(false);
     }
@@ -120,21 +278,7 @@ export function DemoQuoteSection({
 
   const handleCopySummary = async () => {
     if (!receipt) return;
-    const coreNames = receipt.coreModules
-      .map((id) => ERP_CATEGORIES.find((c) => c.id === id)?.name ?? id)
-      .join(', ');
-    const verticalNames = receipt.verticalSolutions
-      .map((id) => VERTICAL_SOLUTIONS.find((v) => v.id === id)?.name ?? id)
-      .join(', ');
-
-    const text = [
-      `TalentCrest ERP Proposal Brief — Ref: ${receipt.referenceId}`,
-      `Company: ${receipt.companyName} (${receipt.country} · ${receipt.teamSize} Staff · ${receipt.currency})`,
-      `Edition: ${receipt.recommendedEdition} (${receipt.deployment})`,
-      `Estimated Rollout: ${receipt.estimatedRolloutWeeks} Weeks`,
-      `Core ERP Suites: ${coreNames || 'None'}`,
-      `Specialized Solutions: ${verticalNames || 'None'}`,
-    ].join('\n');
+    const text = buildProposalText(receipt);
 
     try {
       await navigator.clipboard.writeText(text);
@@ -249,6 +393,17 @@ export function DemoQuoteSection({
               </div>
 
               <div className="flex flex-wrap items-center gap-3 shrink-0">
+                {!emailDelivered && (
+                  <a
+                    href={`mailto:hr@aljameh.com?subject=${encodeURIComponent(
+                      `TalentCrest Live Demo Request — ${receipt.companyName} (${receipt.referenceId})`
+                    )}&body=${encodeURIComponent(buildProposalText(receipt))}`}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-cyan-200 bg-cyan-500/15 border border-cyan-500/40 hover:bg-cyan-500/25 rounded-lg transition-colors whitespace-nowrap shrink-0"
+                  >
+                    <Mail className="w-3.5 h-3.5 text-cyan-300" />
+                    Email Demo Desk
+                  </a>
+                )}
                 <button
                   type="button"
                   onClick={handleCopySummary}

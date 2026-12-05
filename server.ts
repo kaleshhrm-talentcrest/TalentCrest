@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
 import express from 'express';
-import type { Request, Response } from 'express';
+import type { NextFunction, Request, Response } from 'express';
 
 dotenv.config();
 
@@ -114,6 +114,7 @@ async function sendViaResend(
       Authorization: `Bearer ${apiKey}`,
       'Content-Type': 'application/json',
     },
+    signal: AbortSignal.timeout(8000),
     body: JSON.stringify({
       from,
       to: [to],
@@ -304,86 +305,106 @@ async function startServer() {
   });
 
   app.post('/api/demo-requests', async (req: Request, res: Response) => {
-    const body = req.body as Record<string, unknown> | undefined;
-    if (!body || typeof body !== 'object') {
-      res.status(400).json({ error: 'Invalid request payload.' });
+    try {
+      const body = req.body as Record<string, unknown> | undefined;
+      if (!body || typeof body !== 'object') {
+        res.status(400).json({ error: 'Invalid request payload.' });
+        return;
+      }
+
+      const companyName = sanitizeText(body.companyName, 120);
+      const contactName = sanitizeText(body.contactName, 100);
+      const workEmail = sanitizeText(body.workEmail, 160).toLowerCase();
+      const phone = sanitizeText(body.phone, 40);
+      const countryRaw = sanitizeText(body.country, 40);
+      const industry = sanitizeText(body.industry, 80) || 'General Enterprise';
+      const teamSizeRaw = sanitizeText(body.teamSize, 20);
+      const currencyRaw = sanitizeText(body.currency, 10);
+      const deploymentRaw = sanitizeText(body.deployment, 40);
+      const notes = sanitizeText(body.notes, 800);
+
+      const coreModules = sanitizeList(body.coreModules, ALLOWED_CORE_MODULES);
+      const verticalSolutions = sanitizeList(body.verticalSolutions, ALLOWED_VERTICALS);
+
+      if (companyName.length < 2) {
+        res.status(400).json({ error: 'Please enter your company name.' });
+        return;
+      }
+      if (contactName.length < 2) {
+        res.status(400).json({ error: 'Please enter a contact name.' });
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(workEmail)) {
+        res.status(400).json({ error: 'Please provide a valid work email address.' });
+        return;
+      }
+      if (phone.length < 6) {
+        res.status(400).json({ error: 'Please enter a valid phone or WhatsApp number.' });
+        return;
+      }
+      if (coreModules.length === 0 && verticalSolutions.length === 0) {
+        res.status(400).json({ error: 'Select at least one ERP module or specialized solution.' });
+        return;
+      }
+
+      const country = ALLOWED_COUNTRIES.has(countryRaw) ? countryRaw : 'Qatar';
+      const teamSize = ALLOWED_TEAM_SIZES.has(teamSizeRaw) ? teamSizeRaw : '51–200';
+      const currency = ALLOWED_CURRENCIES.has(currencyRaw) ? currencyRaw : 'QAR';
+      const deployment = ALLOWED_DEPLOYMENTS.has(deploymentRaw) ? deploymentRaw : 'Cloud SaaS';
+
+      const plan = buildRolloutPlan(coreModules, verticalSolutions, teamSize, deployment);
+      const referenceId = `TC-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
+
+      const record: StoredInquiry = {
+        referenceId,
+        submittedAt: new Date().toISOString(),
+        companyName,
+        contactName,
+        workEmail,
+        phone,
+        country,
+        industry,
+        teamSize,
+        currency,
+        deployment,
+        coreModules,
+        verticalSolutions,
+        notes,
+        ...plan,
+      };
+
+      if (inquiries.length >= 200) {
+        inquiries.shift();
+      }
+      inquiries.push(record);
+      const delivery = await notifyDemoBooking(record);
+
+      res.status(201).json({
+        message: delivery.delivered
+          ? 'Tailored ERP proposal brief generated and demo notification sent.'
+          : 'Tailored ERP proposal brief generated.',
+        emailDelivered: delivery.delivered,
+        receipt: record,
+      });
+    } catch (err) {
+      console.error('Demo request processing error:', err);
+      res.status(500).json({ error: 'Unable to process booking right now. Please retry.' });
+    }
+  });
+
+  app.use('/api', (_req: Request, res: Response) => {
+    res.status(404).json({ error: 'API route not found.' });
+  });
+
+  app.use((err: unknown, req: Request, res: Response, next: NextFunction) => {
+    if (req.path.startsWith('/api')) {
+      const isSyntaxErr = err instanceof SyntaxError && 'body' in err;
+      res
+        .status(isSyntaxErr ? 400 : 500)
+        .json({ error: isSyntaxErr ? 'Invalid JSON payload.' : 'Internal server error.' });
       return;
     }
-
-    const companyName = sanitizeText(body.companyName, 120);
-    const contactName = sanitizeText(body.contactName, 100);
-    const workEmail = sanitizeText(body.workEmail, 160).toLowerCase();
-    const phone = sanitizeText(body.phone, 40);
-    const countryRaw = sanitizeText(body.country, 40);
-    const industry = sanitizeText(body.industry, 80) || 'General Enterprise';
-    const teamSizeRaw = sanitizeText(body.teamSize, 20);
-    const currencyRaw = sanitizeText(body.currency, 10);
-    const deploymentRaw = sanitizeText(body.deployment, 40);
-    const notes = sanitizeText(body.notes, 800);
-
-    const coreModules = sanitizeList(body.coreModules, ALLOWED_CORE_MODULES);
-    const verticalSolutions = sanitizeList(body.verticalSolutions, ALLOWED_VERTICALS);
-
-    if (companyName.length < 2) {
-      res.status(400).json({ error: 'Please enter your company name.' });
-      return;
-    }
-    if (contactName.length < 2) {
-      res.status(400).json({ error: 'Please enter a contact name.' });
-      return;
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(workEmail)) {
-      res.status(400).json({ error: 'Please provide a valid work email address.' });
-      return;
-    }
-    if (phone.length < 6) {
-      res.status(400).json({ error: 'Please enter a valid phone or WhatsApp number.' });
-      return;
-    }
-    if (coreModules.length === 0 && verticalSolutions.length === 0) {
-      res.status(400).json({ error: 'Select at least one ERP module or specialized solution.' });
-      return;
-    }
-
-    const country = ALLOWED_COUNTRIES.has(countryRaw) ? countryRaw : 'Qatar';
-    const teamSize = ALLOWED_TEAM_SIZES.has(teamSizeRaw) ? teamSizeRaw : '51–200';
-    const currency = ALLOWED_CURRENCIES.has(currencyRaw) ? currencyRaw : 'QAR';
-    const deployment = ALLOWED_DEPLOYMENTS.has(deploymentRaw) ? deploymentRaw : 'Cloud SaaS';
-
-    const plan = buildRolloutPlan(coreModules, verticalSolutions, teamSize, deployment);
-    const referenceId = `TC-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
-
-    const record: StoredInquiry = {
-      referenceId,
-      submittedAt: new Date().toISOString(),
-      companyName,
-      contactName,
-      workEmail,
-      phone,
-      country,
-      industry,
-      teamSize,
-      currency,
-      deployment,
-      coreModules,
-      verticalSolutions,
-      notes,
-      ...plan,
-    };
-
-    if (inquiries.length >= 200) {
-      inquiries.shift();
-    }
-    inquiries.push(record);
-    const delivery = await notifyDemoBooking(record);
-
-    res.status(201).json({
-      message: delivery.delivered
-        ? 'Tailored ERP proposal brief generated and demo notification sent.'
-        : 'Tailored ERP proposal brief generated.',
-      emailDelivered: delivery.delivered,
-      receipt: record,
-    });
+    next(err);
   });
 
   if (!isProd) {
