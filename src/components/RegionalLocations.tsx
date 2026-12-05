@@ -43,27 +43,6 @@ export const REGIONAL_LOCATIONS: RegionalLocation[] = [
     accentRing: 'ring-cyan-400/30',
   },
   {
-    id: 'uae',
-    country: 'UAE',
-    cityHub: 'Dubai & Abu Dhabi',
-    landmarkName: 'Burj Khalifa & Downtown Skyline',
-    imagePath: '/src/assets/images/landmark_uae_dubai_1796412439781.jpg',
-    currency: 'AED',
-    complianceLabel: 'MOHRE WPS · UAE VAT & EOSB',
-    headline: 'Multi-Emirate Workforce, WPS & VAT-Ready Ledgers',
-    summary:
-      'Streamline multi-branch operations across Dubai, Abu Dhabi, and Sharjah with MOHRE-aligned WPS payroll batches, Emirates ID tracking, and UAE Corporate Tax & VAT voucher alignment.',
-    highlights: [
-      'MOHRE Wage Protection System (WPS) salary file validation',
-      'Emirates ID, Establishment Card & Trade License renewal tracking',
-      '5% UAE VAT invoice & TallyPrime ledger synchronization',
-      'Multi-entity contracting, real estate & garage workflows in AED',
-    ],
-    accentText: 'text-indigo-300',
-    accentBorder: 'border-indigo-400',
-    accentRing: 'ring-indigo-400/30',
-  },
-  {
     id: 'kuwait',
     country: 'Kuwait',
     cityHub: 'Kuwait City',
@@ -106,6 +85,27 @@ export const REGIONAL_LOCATIONS: RegionalLocation[] = [
     accentRing: 'ring-amber-400/30',
   },
   {
+    id: 'uae',
+    country: 'UAE',
+    cityHub: 'Dubai & Abu Dhabi',
+    landmarkName: 'Burj Khalifa & Downtown Skyline',
+    imagePath: '/src/assets/images/landmark_uae_dubai_1796412439781.jpg',
+    currency: 'AED',
+    complianceLabel: 'MOHRE WPS · UAE VAT & EOSB',
+    headline: 'Multi-Emirate Workforce, WPS & VAT-Ready Ledgers',
+    summary:
+      'Streamline multi-branch operations across Dubai, Abu Dhabi, and Sharjah with MOHRE-aligned WPS payroll batches, Emirates ID tracking, and UAE Corporate Tax & VAT voucher alignment.',
+    highlights: [
+      'MOHRE Wage Protection System (WPS) salary file validation',
+      'Emirates ID, Establishment Card & Trade License renewal tracking',
+      '5% UAE VAT invoice & TallyPrime ledger synchronization',
+      'Multi-entity contracting, real estate & garage workflows in AED',
+    ],
+    accentText: 'text-indigo-300',
+    accentBorder: 'border-indigo-400',
+    accentRing: 'ring-indigo-400/30',
+  },
+  {
     id: 'india',
     country: 'India',
     cityHub: 'New Delhi & Mumbai',
@@ -129,22 +129,66 @@ export const REGIONAL_LOCATIONS: RegionalLocation[] = [
 ];
 
 interface RegionalLocationsProps {
+  activeId?: RegionalLocation['id'];
+  onSelectLocationId?: (id: RegionalLocation['id']) => void;
+}
+
+interface CountrySpotlightProps {
+  activeId: RegionalLocation['id'];
+  onSelectLocationId: (id: RegionalLocation['id']) => void;
   onSelectLocationForDemo: (location: RegionalLocation) => void;
 }
 
 const EASE_OUT = [0.16, 1, 0.3, 1] as const;
 
-export function RegionalLocations({ onSelectLocationForDemo }: RegionalLocationsProps) {
-  const [activeId, setActiveId] = useState<RegionalLocation['id']>('qatar');
+const PLATFORM_OVERVIEW_CARDS = [
+  {
+    value: '12 Suites · 38 Modules',
+    label: 'Core Enterprise ERP',
+    detail: 'HR, WPS Payroll, Projects, Sales, Purchase, Assets, Finance & Self-Service',
+    accentClass: 'text-cyan-300',
+    hoverBorder: 'hover:border-cyan-400/50',
+  },
+  {
+    value: '9 Vertical Apps',
+    label: 'Industry-Ready Software',
+    detail: 'Garage, Manpower, Real Estate, Contracts, TallyPrime, Websites & Custom',
+    accentClass: 'text-indigo-300',
+    hoverBorder: 'hover:border-indigo-400/50',
+  },
+  {
+    value: 'Built-In Guardrails',
+    label: 'Automated Statutory Engine',
+    detail: 'Automated EOSB gratuity, bank salary validation & expiry alerts',
+    accentClass: 'text-emerald-300',
+    hoverBorder: 'hover:border-emerald-400/50',
+  },
+  {
+    value: 'QAR-KWD-OMR-AED-INR',
+    label: 'Audit-Ready Ledger Sync',
+    detail: 'Petty cash floats, visa costs, closures & accounting vouchers',
+    accentClass: 'text-amber-300',
+    hoverBorder: 'hover:border-amber-400/50',
+  },
+];
+
+export function RegionalLocations({
+  activeId: controlledActiveId,
+  onSelectLocationId,
+}: RegionalLocationsProps) {
+  const [internalActiveId, setInternalActiveId] = useState<RegionalLocation['id']>('qatar');
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
-  const activeLocation =
-    REGIONAL_LOCATIONS.find((loc) => loc.id === activeId) ?? REGIONAL_LOCATIONS[0];
+  const activeId = controlledActiveId ?? internalActiveId;
+  const handleSelect = (id: RegionalLocation['id']) => {
+    setInternalActiveId(id);
+    onSelectLocationId?.(id);
+  };
 
   return (
     <section
       id="locations"
-      className="py-16 sm:py-20 bg-slate-950/95 text-white border-t border-b border-slate-800/80"
+      className="py-16 sm:py-20 bg-slate-950/84 text-white border-b border-slate-800/80"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
@@ -156,7 +200,7 @@ export function RegionalLocations({ onSelectLocationForDemo }: RegionalLocations
               className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-white"
               style={{ textWrap: 'balance' }}
             >
-              Active Across Qatar, UAE, Kuwait, Oman &amp; India
+              Active Across Qatar, Kuwait, Oman, UAE &amp; India
             </h2>
             <p className="mt-3 text-base text-slate-300 leading-relaxed">
               Every TalentCrest deployment ships with country-specific payroll statutes, multi-currency
@@ -167,7 +211,7 @@ export function RegionalLocations({ onSelectLocationForDemo }: RegionalLocations
           <div className="text-xs text-slate-400 flex items-center gap-2 shrink-0">
             <Globe2 className="w-4 h-4 text-cyan-400 shrink-0" />
             <span>
-              5 Countries <span aria-hidden="true">·</span> Multi-Currency QAR / AED / KWD / OMR / INR
+              5 Countries <span aria-hidden="true">·</span> Multi-Currency QAR / KWD / OMR / AED / INR
             </span>
           </div>
         </div>
@@ -188,7 +232,7 @@ export function RegionalLocations({ onSelectLocationForDemo }: RegionalLocations
                 transition={{ duration: 0.3, delay: index * 0.05, ease: EASE_OUT }}
                 whileHover={{ y: -3 }}
                 whileTap={{ scale: 0.99 }}
-                onClick={() => setActiveId(loc.id)}
+                onClick={() => handleSelect(loc.id)}
                 aria-pressed={isActive}
                 className={`group text-left rounded-2xl border overflow-hidden transition-colors cursor-pointer flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
                   isActive
@@ -233,7 +277,78 @@ export function RegionalLocations({ onSelectLocationForDemo }: RegionalLocations
           })}
         </div>
 
-        {/* Interactive Country Localization Spotlight */}
+        {/* Full-width 4-column overview strip below the countries */}
+        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {PLATFORM_OVERVIEW_CARDS.map((item, idx) => (
+            <motion.div
+              key={item.label}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.36, delay: idx * 0.05, ease: EASE_OUT }}
+              whileHover={{ y: -4 }}
+              className={`bg-slate-900/90 border border-slate-800 ${item.hoverBorder} rounded-xl p-5 flex flex-col justify-between transition-colors`}
+            >
+              <div>
+                <p
+                  className={`font-display text-base xl:text-[17px] font-bold tabular-nums tracking-tight whitespace-nowrap truncate ${item.accentClass}`}
+                  title={item.value}
+                >
+                  {item.value}
+                </p>
+                <p className="mt-1 text-sm font-semibold text-white">{item.label}</p>
+              </div>
+              <p className="mt-2 text-xs text-slate-300 leading-relaxed">{item.detail}</p>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function CountrySpotlight({
+  activeId,
+  onSelectLocationId,
+  onSelectLocationForDemo,
+}: CountrySpotlightProps) {
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+  const activeLocation =
+    REGIONAL_LOCATIONS.find((loc) => loc.id === activeId) ?? REGIONAL_LOCATIONS[0];
+
+  return (
+    <section
+      id="regional-office"
+      className="py-14 sm:py-16 bg-slate-950/84 text-white border-b border-slate-800/80"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
+          <div>
+            <p className="text-xs sm:text-sm font-semibold text-cyan-400">
+              Regional Headquarters &amp; Country Localization
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5 p-1 bg-slate-900/90 border border-slate-800 rounded-xl">
+            {REGIONAL_LOCATIONS.map((loc) => {
+              const selected = loc.id === activeId;
+              return (
+                <button
+                  key={loc.id}
+                  type="button"
+                  onClick={() => onSelectLocationId(loc.id)}
+                  className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    selected
+                      ? 'bg-cyan-400 text-slate-950'
+                      : 'text-slate-300 hover:text-white hover:bg-slate-800'
+                  }`}
+                >
+                  {loc.country}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
         <AnimatePresence mode="wait">
           <motion.div
             key={activeLocation.id}
@@ -241,7 +356,7 @@ export function RegionalLocations({ onSelectLocationForDemo }: RegionalLocations
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.24, ease: EASE_OUT }}
-            className="mt-6 rounded-2xl border border-slate-800 bg-slate-900/90 overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch"
+            className="rounded-2xl border border-slate-800 bg-slate-900/90 overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch"
           >
             <div className="lg:col-span-4 relative min-h-[220px] bg-slate-900 overflow-hidden">
               {failedImages[activeLocation.id] ? (

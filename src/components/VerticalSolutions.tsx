@@ -53,7 +53,7 @@ export function VerticalSolutions({
   return (
     <section
       id="solutions"
-      className="py-16 sm:py-20 bg-slate-950/94 text-slate-100 border-b border-slate-800/80"
+      className="py-16 sm:py-20 bg-slate-950/82 text-slate-100 border-b border-slate-800/80"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl">

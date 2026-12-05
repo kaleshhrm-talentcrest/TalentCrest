@@ -50,14 +50,14 @@ export function ComparisonMatrix() {
             alt="Modern enterprise HR and operations floor in natural daylight"
             referrerPolicy="no-referrer"
             onError={() => setBgFailed(true)}
-            className="w-full h-full object-cover object-center opacity-45"
+            className="w-full h-full object-cover object-center opacity-65"
           />
         )}
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(2, 6, 23, 0.76) 0%, rgba(2, 6, 23, 0.50) 50%, rgba(2, 6, 23, 0.80) 100%)',
+              'linear-gradient(180deg, rgba(2, 6, 23, 0.58) 0%, rgba(2, 6, 23, 0.30) 50%, rgba(2, 6, 23, 0.62) 100%)',
           }}
         />
       </div>

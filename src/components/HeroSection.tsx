@@ -9,37 +9,6 @@ interface HeroSectionProps {
 
 const HERO_IMAGE_PATH = '/src/assets/images/talentcrest_exec_laptop_v2_1796410666247.jpg';
 
-const HERO_METRICS = [
-  {
-    value: '12 Suites · 38 Modules',
-    label: 'Core Enterprise ERP',
-    detail: 'HR, WPS Payroll, Projects, Sales, Purchase, Assets, Finance & Self-Service',
-    accentClass: 'text-cyan-300',
-    hoverBorder: 'hover:border-cyan-400/50',
-  },
-  {
-    value: '9 Vertical Apps',
-    label: 'Industry-Ready Software',
-    detail: 'Garage, Manpower, Real Estate, Contracts, TallyPrime, Websites & Custom',
-    accentClass: 'text-indigo-300',
-    hoverBorder: 'hover:border-indigo-400/50',
-  },
-  {
-    value: 'Built-In Guardrails',
-    label: 'Automated Statutory Engine',
-    detail: 'Automated EOSB gratuity, bank salary validation & expiry alerts',
-    accentClass: 'text-emerald-300',
-    hoverBorder: 'hover:border-emerald-400/50',
-  },
-  {
-    value: 'QAR · Multi-Currency',
-    label: 'Audit-Ready Ledger Sync',
-    detail: 'Petty cash floats, visa costs, closures & accounting vouchers',
-    accentClass: 'text-amber-300',
-    hoverBorder: 'hover:border-amber-400/50',
-  },
-];
-
 const EASE_OUT = [0.16, 1, 0.3, 1] as const;
 
 export function HeroSection({ onBookDemo, onExploreModules }: HeroSectionProps) {
@@ -48,7 +17,7 @@ export function HeroSection({ onBookDemo, onExploreModules }: HeroSectionProps) 
   return (
     <section
       id="top"
-      className="relative overflow-hidden bg-slate-950/92 text-white pt-12 pb-12 sm:pt-16 sm:pb-16 border-b border-slate-800/80"
+      className="relative overflow-hidden bg-slate-950/80 text-white pt-12 pb-12 sm:pt-16 sm:pb-16 border-b border-slate-800/80"
     >
       {/* Subtle animated ambient aura */}
       <motion.div
@@ -153,28 +122,6 @@ export function HeroSection({ onBookDemo, onExploreModules }: HeroSectionProps) 
               </div>
             </div>
           </motion.div>
-        </div>
-
-        {/* Full-width 4-column animated overview strip */}
-        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {HERO_METRICS.map((item, idx) => (
-            <motion.div
-              key={item.label}
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.14 + idx * 0.06, ease: EASE_OUT }}
-              whileHover={{ y: -4 }}
-              className={`bg-slate-900/90 border border-slate-800 ${item.hoverBorder} rounded-xl p-5 flex flex-col justify-between transition-colors`}
-            >
-              <div>
-                <p className={`font-display text-lg font-bold tabular-nums ${item.accentClass}`}>
-                  {item.value}
-                </p>
-                <p className="mt-1 text-sm font-semibold text-white">{item.label}</p>
-              </div>
-              <p className="mt-2 text-xs text-slate-300 leading-relaxed">{item.detail}</p>
-            </motion.div>
-          ))}
         </div>
       </div>
     </section>

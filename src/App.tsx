@@ -7,7 +7,11 @@ import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
 import { ModuleExplorer } from './components/ModuleExplorer';
 import { Navbar } from './components/Navbar';
-import { RegionalLocations, type RegionalLocation } from './components/RegionalLocations';
+import {
+  CountrySpotlight,
+  RegionalLocations,
+  type RegionalLocation,
+} from './components/RegionalLocations';
 import { VerticalSolutions } from './components/VerticalSolutions';
 import { ERP_CATEGORIES } from './data/erpData';
 
@@ -16,6 +20,7 @@ const PAGE_BG_IMAGE = '/src/assets/images/talentcrest_exec_laptop_v2_17964106662
 export default function App() {
   const [activeCategoryId, setActiveCategoryId] = useState<string>('hr');
   const [activeSubModuleId, setActiveSubModuleId] = useState<string>('hr-directory');
+  const [activeLocationId, setActiveLocationId] = useState<RegionalLocation['id']>('qatar');
   const [bgFailed, setBgFailed] = useState(false);
 
   const [selectedCoreModules, setSelectedCoreModules] = useState<string[]>([
@@ -85,7 +90,7 @@ export default function App() {
               className="w-full h-full object-cover object-center"
             />
           )}
-          <div className="absolute inset-0 bg-slate-950/30" />
+          <div className="absolute inset-0 bg-slate-950/20" />
         </div>
 
         <Navbar onBookDemo={() => scrollToElement('demo-form')} />
@@ -94,6 +99,11 @@ export default function App() {
           <HeroSection
             onBookDemo={() => scrollToElement('demo-form')}
             onExploreModules={() => scrollToElement('core-erp')}
+          />
+
+          <RegionalLocations
+            activeId={activeLocationId}
+            onSelectLocationId={setActiveLocationId}
           />
 
           <CommandCenter
@@ -118,7 +128,11 @@ export default function App() {
 
           <ComparisonMatrix />
 
-          <RegionalLocations onSelectLocationForDemo={handleSelectLocationForDemo} />
+          <CountrySpotlight
+            activeId={activeLocationId}
+            onSelectLocationId={setActiveLocationId}
+            onSelectLocationForDemo={handleSelectLocationForDemo}
+          />
 
           <DemoQuoteSection
             selectedCoreModules={selectedCoreModules}

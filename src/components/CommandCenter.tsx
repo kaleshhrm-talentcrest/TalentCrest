@@ -213,7 +213,7 @@ export function CommandCenter({
   return (
     <section
       id="command-center"
-      className="py-12 sm:py-16 bg-slate-950/94 text-slate-100 border-b border-slate-800/80"
+      className="py-12 sm:py-16 bg-slate-950/82 text-slate-100 border-b border-slate-800/80"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">

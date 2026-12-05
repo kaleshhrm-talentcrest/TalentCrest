@@ -34,9 +34,9 @@ interface ProposalReceipt {
   phases: Array<{ phase: string; window: string; focus: string }>;
 }
 
-const COUNTRIES = ['Qatar', 'UAE', 'Kuwait', 'Oman', 'India', 'Other'];
+const COUNTRIES = ['Qatar', 'Kuwait', 'Oman', 'UAE', 'India', 'Other'];
 const TEAM_SIZES = ['1–50', '51–200', '201–500', '500+'];
-const CURRENCIES = ['QAR', 'AED', 'KWD', 'OMR', 'INR', 'SAR', 'USD'];
+const CURRENCIES = ['QAR', 'KWD', 'OMR', 'AED', 'INR', 'SAR', 'USD'];
 const DEPLOYMENTS = ['Cloud SaaS', 'Private Cloud / On-Premise'];
 
 const DEMO_BG_IMAGE = '/src/assets/images/hr_onboarding_meeting_1796412279989.jpg';
@@ -302,14 +302,14 @@ export function DemoQuoteSection({
             alt="HR specialist conducting an enterprise onboarding session"
             referrerPolicy="no-referrer"
             onError={() => setBgFailed(true)}
-            className="w-full h-full object-cover object-center opacity-45"
+            className="w-full h-full object-cover object-center opacity-65"
           />
         )}
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(2, 6, 23, 0.76) 0%, rgba(2, 6, 23, 0.50) 50%, rgba(2, 6, 23, 0.82) 100%)',
+              'linear-gradient(180deg, rgba(2, 6, 23, 0.58) 0%, rgba(2, 6, 23, 0.30) 50%, rgba(2, 6, 23, 0.64) 100%)',
           }}
         />
       </div>
