@@ -118,7 +118,6 @@ export function HeroSection({ onBookDemo, onExploreModules }: HeroSectionProps) 
               />
               <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between gap-3 text-xs text-slate-100">
                 <span className="font-medium">TalentCrest Unified Workspace</span>
-                <span className="font-mono text-cyan-300">Live ERP Module View</span>
               </div>
             </div>
           </motion.div>
