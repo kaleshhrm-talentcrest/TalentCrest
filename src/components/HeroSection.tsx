@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, Layers } from 'lucide-react';
+import { ArrowRight, BadgePercent, Layers } from 'lucide-react';
 import { motion } from 'motion/react';
 
 interface HeroSectionProps {
@@ -65,7 +65,40 @@ export function HeroSection({ onBookDemo, onExploreModules }: HeroSectionProps) 
               industry solutions.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            {/* Animated HRM ERP Promotional Offer Badge */}
+            <motion.button
+              type="button"
+              onClick={onBookDemo}
+              initial={{ opacity: 0, y: 12, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.45, delay: 0.12, ease: EASE_OUT }}
+              whileHover={{ y: -2, scale: 1.015 }}
+              whileTap={{ scale: 0.98 }}
+              className="group relative mt-6 self-start overflow-hidden rounded-xl border border-amber-400/55 bg-gradient-to-r from-amber-500/20 via-amber-400/10 to-cyan-500/15 px-4 py-2.5 text-left shadow-lg shadow-amber-500/10 hover:border-amber-300 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+            >
+              <motion.span
+                aria-hidden="true"
+                animate={{ x: ['-120%', '220%'] }}
+                transition={{ duration: 3.2, repeat: Infinity, repeatDelay: 1.8, ease: 'easeInOut' }}
+                className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-amber-200/25 to-transparent skew-x-[-18deg]"
+              />
+              <span className="relative flex flex-wrap items-center gap-2.5 text-xs sm:text-sm">
+                <span className="inline-flex items-center gap-1.5 font-display font-extrabold text-amber-300 whitespace-nowrap">
+                  <BadgePercent className="w-4 h-4 text-amber-300 shrink-0" />
+                  Up to 75% OFF
+                </span>
+                <span aria-hidden="true" className="text-amber-400/50">·</span>
+                <span className="font-semibold text-white whitespace-nowrap">
+                  HRM ERP Software
+                </span>
+                <span className="inline-flex items-center gap-1 text-cyan-300 font-semibold whitespace-nowrap group-hover:translate-x-0.5 transition-transform">
+                  Claim Offer
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </span>
+            </motion.button>
+
+            <div className="mt-6 flex flex-wrap items-center gap-4">
               <motion.button
                 type="button"
                 whileHover={{ y: -2 }}
