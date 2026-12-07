@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { COMPARISON_ROWS } from '../data/erpData';
+import { ParallaxBackdrop, SlideReveal } from './ScrollSlideEffects';
 
 type MatrixView = 'matrix' | 'outcomes';
 
@@ -35,36 +36,23 @@ const COMPARE_BG_IMAGE = '/src/assets/images/hr_workplace_operations_17964122814
 
 export function ComparisonMatrix() {
   const [view, setView] = useState<MatrixView>('matrix');
-  const [bgFailed, setBgFailed] = useState(false);
 
   return (
     <section
       id="compare"
-      className="relative overflow-hidden py-16 sm:py-20 bg-slate-950 text-slate-100 border-b border-slate-800/80"
+      className="relative overflow-hidden py-12 sm:py-16 bg-slate-950 text-slate-100 min-h-full flex items-center"
     >
-      {/* Crisp HR operations floor background subtly visible behind dark slate glass */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-slate-950">
-        {!bgFailed && (
-          <img
-            src={COMPARE_BG_IMAGE}
-            alt="Modern enterprise HR and operations floor in natural daylight"
-            referrerPolicy="no-referrer"
-            onError={() => setBgFailed(true)}
-            className="w-full h-full object-cover object-center opacity-65"
-          />
-        )}
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(180deg, rgba(2, 6, 23, 0.58) 0%, rgba(2, 6, 23, 0.30) 50%, rgba(2, 6, 23, 0.62) 100%)',
-          }}
-        />
-      </div>
+      {/* Smooth parallax HR operations floor background behind dark slate glass */}
+      <ParallaxBackdrop
+        src={COMPARE_BG_IMAGE}
+        alt="Modern enterprise HR and operations floor in natural daylight"
+        opacityClass="opacity-65"
+        scrimStyle="linear-gradient(180deg, rgba(2, 6, 23, 0.58) 0%, rgba(2, 6, 23, 0.30) 50%, rgba(2, 6, 23, 0.62) 100%)"
+      />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="max-w-2xl">
+          <SlideReveal direction="left" className="max-w-2xl">
             <p className="text-sm font-semibold text-cyan-400">
               Platform Architecture &amp; Operational Impact
             </p>
@@ -74,9 +62,9 @@ export function ComparisonMatrix() {
             >
               Why Enterprises Consolidate onto TalentCrest
             </h2>
-          </div>
+          </SlideReveal>
 
-          <div className="inline-flex items-center gap-1 p-1 bg-slate-900/90 border border-slate-800 rounded-xl self-start md:self-auto">
+          <SlideReveal direction="right" delay={0.05} className="inline-flex items-center gap-1 p-1 bg-slate-900/90 border border-slate-800 rounded-xl self-start md:self-auto">
             <button
               type="button"
               onClick={() => setView('matrix')}
@@ -109,17 +97,17 @@ export function ComparisonMatrix() {
               )}
               <span className="relative z-10">Measurable Outcomes</span>
             </button>
-          </div>
+          </SlideReveal>
         </div>
 
         <AnimatePresence mode="wait">
           {view === 'matrix' ? (
             <motion.div
               key="matrix"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              initial={{ opacity: 0, x: -24 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: 20 }}
+              transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
               className="mt-8 bg-[#081523]/90 backdrop-blur-xs border border-slate-800 rounded-2xl overflow-hidden shadow-2xl"
             >
               <div className="overflow-x-auto">
@@ -158,18 +146,18 @@ export function ComparisonMatrix() {
           ) : (
             <motion.div
               key="outcomes"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              initial={{ opacity: 0, x: 24 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -20 }}
+              transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
               className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"
             >
               {OUTCOME_CARDS.map((card, idx) => (
                 <motion.div
                   key={card.claim}
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.26, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
+                  initial={{ opacity: 0, x: 18, y: 14 }}
+                  animate={{ opacity: 1, x: 0, y: 0 }}
+                  transition={{ duration: 0.3, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
                   whileHover={{ y: -4 }}
                   className="bg-[#081523]/90 backdrop-blur-xs border border-slate-800 hover:border-cyan-400/50 rounded-2xl p-6 flex flex-col justify-between transition-colors"
                 >

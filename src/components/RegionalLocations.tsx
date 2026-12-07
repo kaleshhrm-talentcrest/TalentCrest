@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight, Building2, CheckCircle2, Globe2, MapPin } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
+import { SlideReveal } from './ScrollSlideEffects';
 
 export interface RegionalLocation {
   id: 'qatar' | 'uae' | 'kuwait' | 'oman' | 'india';
@@ -188,11 +189,11 @@ export function RegionalLocations({
   return (
     <section
       id="locations"
-      className="py-16 sm:py-20 bg-slate-950/84 text-white border-b border-slate-800/80"
+      className="py-12 sm:py-16 bg-slate-950/84 text-white min-h-full flex items-center"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="max-w-2xl">
+          <SlideReveal direction="left" className="max-w-2xl">
             <p className="text-sm font-semibold text-cyan-400">
               Regional Presence &amp; Localization
             </p>
@@ -206,14 +207,14 @@ export function RegionalLocations({
               Every TalentCrest deployment ships with country-specific payroll statutes, multi-currency
               ledgers, and regional implementation support tailored to Gulf and Indian enterprises.
             </p>
-          </div>
+          </SlideReveal>
 
-          <div className="text-xs text-slate-400 flex items-center gap-2 shrink-0">
+          <SlideReveal direction="right" delay={0.06} className="text-xs text-slate-400 flex items-center gap-2 shrink-0">
             <Globe2 className="w-4 h-4 text-cyan-400 shrink-0" />
             <span>
               5 Countries <span aria-hidden="true">·</span> Multi-Currency QAR / KWD / OMR / AED / INR
             </span>
-          </div>
+          </SlideReveal>
         </div>
 
         {/* 5-Country Landmark Cards */}
@@ -226,11 +227,10 @@ export function RegionalLocations({
               <motion.button
                 key={loc.id}
                 type="button"
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.3, delay: index * 0.05, ease: EASE_OUT }}
-                whileHover={{ y: -3 }}
+                initial={{ opacity: 0, x: 24 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.4, delay: 0.08 + index * 0.05, ease: EASE_OUT }}
+                whileHover={{ y: -4 }}
                 whileTap={{ scale: 0.99 }}
                 onClick={() => handleSelect(loc.id)}
                 aria-pressed={isActive}
@@ -282,10 +282,9 @@ export function RegionalLocations({
           {PLATFORM_OVERVIEW_CARDS.map((item, idx) => (
             <motion.div
               key={item.label}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.36, delay: idx * 0.05, ease: EASE_OUT }}
+              initial={{ opacity: 0, x: 22 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.4, delay: 0.16 + idx * 0.05, ease: EASE_OUT }}
               whileHover={{ y: -4 }}
               className={`bg-slate-900/90 border border-slate-800 ${item.hoverBorder} rounded-xl p-5 flex flex-col justify-between transition-colors`}
             >
@@ -319,43 +318,45 @@ export function CountrySpotlight({
   return (
     <section
       id="regional-office"
-      className="py-14 sm:py-16 bg-slate-950/84 text-white border-b border-slate-800/80"
+      className="py-12 sm:py-16 bg-slate-950/84 text-white min-h-full flex items-center"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
-          <div>
+          <SlideReveal direction="left">
             <p className="text-xs sm:text-sm font-semibold text-cyan-400">
               Regional Headquarters &amp; Country Localization
             </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-1.5 p-1 bg-slate-900/90 border border-slate-800 rounded-xl">
-            {REGIONAL_LOCATIONS.map((loc) => {
-              const selected = loc.id === activeId;
-              return (
-                <button
-                  key={loc.id}
-                  type="button"
-                  onClick={() => onSelectLocationId(loc.id)}
-                  className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    selected
-                      ? 'bg-cyan-400 text-slate-950'
-                      : 'text-slate-300 hover:text-white hover:bg-slate-800'
-                  }`}
-                >
-                  {loc.country}
-                </button>
-              );
-            })}
-          </div>
+          </SlideReveal>
+          <SlideReveal direction="right" delay={0.05}>
+            <div className="flex flex-wrap items-center gap-1.5 p-1 bg-slate-900/90 border border-slate-800 rounded-xl">
+              {REGIONAL_LOCATIONS.map((loc) => {
+                const selected = loc.id === activeId;
+                return (
+                  <button
+                    key={loc.id}
+                    type="button"
+                    onClick={() => onSelectLocationId(loc.id)}
+                    className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      selected
+                        ? 'bg-cyan-400 text-slate-950'
+                        : 'text-slate-300 hover:text-white hover:bg-slate-800'
+                    }`}
+                  >
+                    {loc.country}
+                  </button>
+                );
+              })}
+            </div>
+          </SlideReveal>
         </div>
 
         <AnimatePresence mode="wait">
           <motion.div
             key={activeLocation.id}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.24, ease: EASE_OUT }}
+            initial={{ opacity: 0, x: 28 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -24 }}
+            transition={{ duration: 0.3, ease: EASE_OUT }}
             className="rounded-2xl border border-slate-800 bg-slate-900/90 overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch"
           >
             <div className="lg:col-span-4 relative min-h-[220px] bg-slate-900 overflow-hidden">

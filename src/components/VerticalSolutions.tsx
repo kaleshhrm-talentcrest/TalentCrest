@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
+import { SlideReveal } from './ScrollSlideEffects';
 import {
   Briefcase,
   Building2,
@@ -53,10 +54,10 @@ export function VerticalSolutions({
   return (
     <section
       id="solutions"
-      className="py-16 sm:py-20 bg-slate-950/82 text-slate-100 border-b border-slate-800/80"
+      className="py-12 sm:py-16 bg-slate-950/82 text-slate-100 min-h-full"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl">
+        <SlideReveal direction="left" className="max-w-3xl">
           <p className="text-sm font-semibold text-cyan-400">
             Specialized &amp; Vertical Software Solutions
           </p>
@@ -70,17 +71,17 @@ export function VerticalSolutions({
             Extend TalentCrest with dedicated software for trading, TallyPrime accounting, automotive garages,
             recruitment agencies, manpower supply, EPC contracts, real estate portfolios, bespoke engineering, or customised website creation.
           </p>
-        </div>
+        </SlideReveal>
 
         {/* Interactive Use-Case Preview Spotlight */}
         <div className="mt-10 rounded-2xl bg-[#07131E] border border-slate-800 p-6 sm:p-8">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeSolution.id}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              initial={{ opacity: 0, x: 24 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -20 }}
+              transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
             >
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-800">
                 <div>
@@ -196,10 +197,9 @@ export function VerticalSolutions({
             return (
               <motion.article
                 key={sol.id}
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.1 }}
-                transition={{ duration: 0.3, delay: Math.min(idx * 0.04, 0.24), ease: [0.16, 1, 0.3, 1] }}
+                initial={{ opacity: 0, x: 22 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.38, delay: Math.min(idx * 0.04, 0.24), ease: [0.16, 1, 0.3, 1] }}
                 whileHover={{ y: -4 }}
                 className={`rounded-2xl p-5 flex flex-col justify-between transition-colors border ${
                   isPreviewing

@@ -1,9 +1,12 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 
 interface NavbarProps {
   onBookDemo: () => void;
+  onNavigate?: (sectionId: string) => void;
+  activeSlideId?: string;
+  slideProgress?: number;
 }
 
 const NAV_LINKS = [
@@ -30,21 +33,30 @@ function WhatsAppIcon({ className = 'w-4 h-4' }: { className?: string }) {
   );
 }
 
-export function Navbar({ onBookDemo }: NavbarProps) {
+export function Navbar({
+  onBookDemo,
+  onNavigate,
+  activeSlideId = 'top',
+  slideProgress = 0.125,
+}: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 220,
-    damping: 32,
-    restDelta: 0.001,
-  });
+
+  const handleAnchorClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
+    if (!onNavigate || !href.startsWith('#')) return;
+    e.preventDefault();
+    onNavigate(href.slice(1));
+  };
 
   return (
-    <header className="sticky top-0 z-40 h-16 bg-slate-950/92 backdrop-blur-md border-b border-slate-800/90">
+    <header className="relative z-40 h-16 shrink-0 bg-slate-950/92 backdrop-blur-md border-b border-slate-800/90">
       <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 lg:gap-6">
         {/* Zone 1: Single text element wordmark */}
         <a
           href="#top"
+          onClick={(e) => handleAnchorClick(e, '#top')}
           className="font-display text-xl font-extrabold tracking-tight text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded"
         >
           TalentCrest
@@ -52,15 +64,26 @@ export function Navbar({ onBookDemo }: NavbarProps) {
 
         {/* Zone 2: Concise single-line text navigation links */}
         <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300">
-          {NAV_LINKS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="whitespace-nowrap shrink-0 py-1 hover:text-white hover:underline underline-offset-8 decoration-2 decoration-cyan-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded"
-            >
-              {item.label}
-            </a>
-          ))}
+          {NAV_LINKS.map((item) => {
+            const targetId = item.href.slice(1);
+            const isActive =
+              activeSlideId === targetId ||
+              (targetId === 'locations' && activeSlideId === 'regional-office');
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={(e) => handleAnchorClick(e, item.href)}
+                className={`whitespace-nowrap shrink-0 py-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded underline-offset-8 decoration-2 decoration-cyan-400 ${
+                  isActive
+                    ? 'text-cyan-300 underline'
+                    : 'hover:text-white hover:underline'
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
         </nav>
 
         {/* Zone 3: Top-right one-click WhatsApp enquiry + Primary CTA + mobile toggle */}
@@ -99,10 +122,12 @@ export function Navbar({ onBookDemo }: NavbarProps) {
         </div>
       </div>
 
-      {/* Scroll Progress Hairline */}
+      {/* Slide Progress Hairline */}
       <motion.div
         aria-hidden="true"
-        style={{ scaleX, transformOrigin: '0% 50%' }}
+        animate={{ scaleX: Math.max(0.08, Math.min(1, slideProgress)) }}
+        transition={{ type: 'spring', stiffness: 220, damping: 28 }}
+        style={{ transformOrigin: '0% 50%' }}
         className="h-[2px] w-full bg-gradient-to-r from-cyan-400 via-indigo-400 to-emerald-400"
       />
 
@@ -120,8 +145,15 @@ export function Navbar({ onBookDemo }: NavbarProps) {
                 <a
                   key={item.href}
                   href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-slate-900 hover:text-cyan-300 rounded-lg"
+                  onClick={(e) => {
+                    handleAnchorClick(e, item.href);
+                    setMobileOpen(false);
+                  }}
+                  className={`px-3 py-2.5 text-sm font-medium rounded-lg ${
+                    activeSlideId === item.href.slice(1)
+                      ? 'bg-cyan-500/15 text-cyan-300'
+                      : 'text-slate-200 hover:bg-slate-900 hover:text-cyan-300'
+                  }`}
                 >
                   {item.label}
                 </a>

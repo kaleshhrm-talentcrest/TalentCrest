@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
+import { ParallaxBackdrop, SlideReveal } from './ScrollSlideEffects';
 import {
   ArrowUpRight,
   BarChart3,
@@ -99,7 +100,6 @@ export function ModuleExplorer({
   const [searchQuery, setSearchQuery] = useState('');
   const [drawerCategory, setDrawerCategory] = useState<ErpModuleCategory | null>(null);
   const [showCapturesModal, setShowCapturesModal] = useState(false);
-  const [bgFailed, setBgFailed] = useState(false);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -131,31 +131,19 @@ export function ModuleExplorer({
   return (
     <section
       id="core-erp"
-      className="relative overflow-hidden py-16 sm:py-20 bg-slate-950 text-slate-100 border-b border-slate-800/80"
+      className="relative overflow-hidden py-12 sm:py-16 bg-slate-950 text-slate-100 min-h-full"
     >
-      {/* Crisp HR team collaboration background subtly visible behind dark glass modules */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-slate-950">
-        {!bgFailed && (
-          <img
-            src={HR_SECTION_BG}
-            alt="HR professionals collaborating around workforce analytics"
-            referrerPolicy="no-referrer"
-            onError={() => setBgFailed(true)}
-            className="w-full h-full object-cover object-center opacity-65"
-          />
-        )}
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(180deg, rgba(2, 6, 23, 0.58) 0%, rgba(2, 6, 23, 0.30) 50%, rgba(2, 6, 23, 0.62) 100%)',
-          }}
-        />
-      </div>
+      {/* Smooth parallax HR team collaboration background behind dark glass modules */}
+      <ParallaxBackdrop
+        src={HR_SECTION_BG}
+        alt="HR professionals collaborating around workforce analytics"
+        opacityClass="opacity-65"
+        scrimStyle="linear-gradient(180deg, rgba(2, 6, 23, 0.58) 0%, rgba(2, 6, 23, 0.30) 50%, rgba(2, 6, 23, 0.62) 100%)"
+      />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="max-w-2xl">
+          <SlideReveal direction="left" className="max-w-2xl">
             <p className="text-sm font-semibold text-cyan-400">
               Core All-in-One Management ERP Suite
             </p>
@@ -169,18 +157,20 @@ export function ModuleExplorer({
               Every module shares one employee master, one QAR multi-currency ledger, and one approval engine.
               Inspect any suite below to view sub-modules or launch it directly inside the live preview.
             </p>
-          </div>
+          </SlideReveal>
 
-          <motion.button
-            type="button"
-            whileHover={{ y: -2 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => setShowCapturesModal(true)}
-            className="inline-flex items-center gap-2 self-start lg:self-auto px-4 py-2.5 text-xs font-semibold text-slate-200 bg-slate-900/90 hover:bg-slate-800 border border-slate-700 hover:border-cyan-400/50 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            <ImageIcon className="w-4 h-4 text-cyan-300" />
-            View Reference ERP Sidebar Captures
-          </motion.button>
+          <SlideReveal direction="right" delay={0.06} className="self-start lg:self-auto">
+            <motion.button
+              type="button"
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.98 }}
+              onClick={() => setShowCapturesModal(true)}
+              className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-slate-200 bg-slate-900/90 hover:bg-slate-800 border border-slate-700 hover:border-cyan-400/50 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <ImageIcon className="w-4 h-4 text-cyan-300" />
+              View Reference ERP Sidebar Captures
+            </motion.button>
+          </SlideReveal>
         </div>
 
         {/* Interactive Filter Bar & Search */}
@@ -259,13 +249,12 @@ export function ModuleExplorer({
                   <motion.article
                     layout
                     key={cat.id}
-                    initial={{ opacity: 0, y: 18, scale: 0.97 }}
-                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                    initial={{ opacity: 0, x: 24, scale: 0.97 }}
+                    animate={{ opacity: 1, x: 0, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.96, y: 8 }}
-                    viewport={{ once: true, amount: 0.1 }}
                     transition={{
-                      duration: 0.34,
-                      delay: Math.min(idx * 0.04, 0.24),
+                      duration: 0.38,
+                      delay: Math.min(idx * 0.035, 0.24),
                       ease: [0.16, 1, 0.3, 1],
                     }}
                     whileHover={{ y: -5 }}

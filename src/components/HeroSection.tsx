@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ArrowRight, BadgePercent, Layers } from 'lucide-react';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 
 interface HeroSectionProps {
   onBookDemo: () => void;
@@ -13,11 +13,12 @@ const EASE_OUT = [0.16, 1, 0.3, 1] as const;
 
 export function HeroSection({ onBookDemo, onExploreModules }: HeroSectionProps) {
   const [imgFailed, setImgFailed] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
 
   return (
     <section
       id="top"
-      className="relative overflow-hidden bg-slate-950/80 text-white pt-12 pb-12 sm:pt-16 sm:pb-16 border-b border-slate-800/80"
+      className="relative overflow-hidden bg-slate-950/80 text-white py-10 sm:py-14 min-h-full flex items-center"
     >
       {/* Subtle animated ambient aura */}
       <motion.div
@@ -31,13 +32,13 @@ export function HeroSection({ onBookDemo, onExploreModules }: HeroSectionProps) 
         }}
       />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* 2-Column Balanced Hero Split */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: EASE_OUT }}
+            initial={shouldReduceMotion ? false : { opacity: 0, x: 28 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5, delay: 0.08, ease: EASE_OUT }}
             className="lg:col-span-6 flex flex-col justify-center"
           >
             <h1 className="font-display tracking-tight text-white">
@@ -69,9 +70,9 @@ export function HeroSection({ onBookDemo, onExploreModules }: HeroSectionProps) 
             <motion.button
               type="button"
               onClick={onBookDemo}
-              initial={{ opacity: 0, y: 12, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.45, delay: 0.12, ease: EASE_OUT }}
+              initial={shouldReduceMotion ? false : { opacity: 0, x: 20, scale: 0.97 }}
+              animate={{ opacity: 1, x: 0, scale: 1 }}
+              transition={{ duration: 0.45, delay: 0.14, ease: EASE_OUT }}
               whileHover={{ y: -3, scale: 1.015 }}
               whileTap={{ scale: 0.98 }}
               className="group relative mt-6 w-full sm:w-auto overflow-hidden rounded-2xl border-2 border-amber-400/70 bg-gradient-to-r from-amber-500/25 via-slate-900/90 to-cyan-500/20 px-5 py-3.5 sm:px-6 sm:py-4 text-left shadow-xl shadow-amber-500/15 hover:border-amber-300 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
@@ -142,9 +143,9 @@ export function HeroSection({ onBookDemo, onExploreModules }: HeroSectionProps) 
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.97, y: 14 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.08, ease: EASE_OUT }}
+            initial={shouldReduceMotion ? false : { opacity: 0, x: 40, scale: 0.97 }}
+            animate={{ opacity: 1, x: 0, scale: 1 }}
+            transition={{ duration: 0.55, delay: 0.12, ease: EASE_OUT }}
             className="lg:col-span-6"
           >
             <div className="group relative h-72 sm:h-96 lg:h-full min-h-[340px] rounded-2xl overflow-hidden border border-cyan-400/35 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 shadow-2xl">
@@ -154,7 +155,7 @@ export function HeroSection({ onBookDemo, onExploreModules }: HeroSectionProps) 
                   alt="Young business executive working on TalentCrest ERP module dashboard on her laptop"
                   referrerPolicy="no-referrer"
                   onError={() => setImgFailed(true)}
-                  className="w-full h-full object-cover object-[56%_center] transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                  className="w-full h-full object-cover object-[56%_center] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
               ) : (
                 <div className="w-full h-full flex items-center justify-center p-6 text-center text-sm text-slate-300">

@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Check, CheckCircle2, Copy, Loader2, Mail, MapPin, Phone } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ERP_CATEGORIES, VERTICAL_SOLUTIONS } from '../data/erpData';
+import { ParallaxBackdrop, SlideReveal } from './ScrollSlideEffects';
 
 interface DemoQuoteSectionProps {
   selectedCoreModules: string[];
@@ -66,7 +67,6 @@ export function DemoQuoteSection({
   const [receipt, setReceipt] = useState<ProposalReceipt | null>(null);
   const [emailDelivered, setEmailDelivered] = useState<boolean | null>(null);
   const [copied, setCopied] = useState(false);
-  const [bgFailed, setBgFailed] = useState(false);
 
   const buildProposalText = (r: ProposalReceipt) => {
     const coreNames = r.coreModules
@@ -292,31 +292,19 @@ export function DemoQuoteSection({
   return (
     <section
       id="demo-form"
-      className="relative overflow-hidden py-16 sm:py-20 bg-slate-950 text-slate-100"
+      className="relative overflow-hidden py-12 sm:py-16 bg-slate-950 text-slate-100"
     >
-      {/* Crisp HR consultation & onboarding background subtly visible behind dark slate glass */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-slate-950">
-        {!bgFailed && (
-          <img
-            src={DEMO_BG_IMAGE}
-            alt="HR specialist conducting an enterprise onboarding session"
-            referrerPolicy="no-referrer"
-            onError={() => setBgFailed(true)}
-            className="w-full h-full object-cover object-center opacity-65"
-          />
-        )}
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(180deg, rgba(2, 6, 23, 0.58) 0%, rgba(2, 6, 23, 0.30) 50%, rgba(2, 6, 23, 0.64) 100%)',
-          }}
-        />
-      </div>
+      {/* Smooth parallax HR consultation & onboarding background behind dark slate glass */}
+      <ParallaxBackdrop
+        src={DEMO_BG_IMAGE}
+        alt="HR specialist conducting an enterprise onboarding session"
+        opacityClass="opacity-65"
+        scrimStyle="linear-gradient(180deg, rgba(2, 6, 23, 0.58) 0%, rgba(2, 6, 23, 0.30) 50%, rgba(2, 6, 23, 0.64) 100%)"
+      />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="max-w-2xl">
+          <SlideReveal direction="left" className="max-w-2xl">
             <p className="text-sm font-semibold text-cyan-400">
               Interactive Demo &amp; Quote Request
             </p>
@@ -330,9 +318,9 @@ export function DemoQuoteSection({
               Select the Core ERP modules and specialized software products your organization requires.
               Submit your details for an immediate tailored architecture summary and live walkthrough booking.
             </p>
-          </div>
+          </SlideReveal>
 
-          <div className="rounded-2xl border border-slate-800 bg-[#081523]/90 backdrop-blur-xs px-5 py-4 flex flex-col gap-3 shrink-0">
+          <SlideReveal direction="right" delay={0.06} className="rounded-2xl border border-slate-800 bg-[#081523]/90 backdrop-blur-xs px-5 py-4 flex flex-col gap-3 shrink-0">
             <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
               <a
                 href="tel:+97477299495"
@@ -356,7 +344,7 @@ export function DemoQuoteSection({
               <MapPin className="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5" />
               <span>Al Qamra Holding Building, Floor 7, Office 3, Al Sadd, Doha</span>
             </p>
-          </div>
+          </SlideReveal>
         </div>
 
         <AnimatePresence mode="wait">
@@ -501,7 +489,7 @@ export function DemoQuoteSection({
             className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
           >
             {/* Left Column: Scope Selector */}
-            <div className="lg:col-span-7 space-y-6">
+            <SlideReveal direction="left" className="lg:col-span-7 space-y-6">
               <div className="rounded-2xl border border-slate-800 bg-[#081523]/88 backdrop-blur-xs p-6">
                 <div className="flex items-center justify-between gap-4 pb-4 border-b border-slate-800">
                   <div>
@@ -592,12 +580,13 @@ export function DemoQuoteSection({
                   })}
                 </div>
               </div>
-            </div>
+            </SlideReveal>
 
             {/* Right Column: Company Details Form */}
+            <SlideReveal direction="right" delay={0.08} className="lg:col-span-5">
             <form
               onSubmit={handleSubmit}
-              className="lg:col-span-5 rounded-2xl border border-slate-800 bg-[#081523]/92 backdrop-blur-xs p-6 sm:p-7 shadow-2xl space-y-4"
+              className="rounded-2xl border border-slate-800 bg-[#081523]/92 backdrop-blur-xs p-6 sm:p-7 shadow-2xl space-y-4"
             >
               <div className="pb-3 border-b border-slate-800">
                 <h3 className="font-display text-lg font-bold text-white">
@@ -791,6 +780,7 @@ export function DemoQuoteSection({
                 {submitting ? 'Generating Tailored Brief...' : 'Generate Tailored Proposal & Book Demo'}
               </motion.button>
             </form>
+            </SlideReveal>
           </motion.div>
         )}
         </AnimatePresence>

@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
+import { SlideReveal } from './ScrollSlideEffects';
 import {
   BarChart3,
   Boxes,
@@ -213,11 +214,11 @@ export function CommandCenter({
   return (
     <section
       id="command-center"
-      className="py-12 sm:py-16 bg-slate-950/82 text-slate-100 border-b border-slate-800/80"
+      className="py-10 sm:py-14 bg-slate-950/82 text-slate-100 min-h-full flex items-center"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
-          <div>
+          <SlideReveal direction="left">
             <p className="text-xs sm:text-sm font-medium text-cyan-400">
               Interactive Live ERP Command Center <span aria-hidden="true">·</span> Sample Preview Data
             </p>
@@ -227,9 +228,9 @@ export function CommandCenter({
             >
               Click Through Every Module &amp; Live Workflow
             </h2>
-          </div>
+          </SlideReveal>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <SlideReveal direction="right" delay={0.06} className="flex flex-wrap items-center gap-2">
             {QUICK_JUMP_PRESETS.map((preset) => {
               const active =
                 activeCategory.id === preset.categoryId &&
@@ -250,10 +251,11 @@ export function CommandCenter({
                 </motion.button>
               );
             })}
-          </div>
+          </SlideReveal>
         </div>
 
         {/* ERP Application Window Shell */}
+        <SlideReveal direction="up" distance={24}>
         <div className="rounded-2xl border border-cyan-500/25 bg-[#06111B] shadow-2xl overflow-hidden">
           {/* Top App Window Bar */}
           <div className="px-4 sm:px-6 py-3 bg-[#040D15] border-b border-slate-800/90 flex flex-wrap items-center justify-between gap-4">
@@ -290,7 +292,10 @@ export function CommandCenter({
           {/* Main Split: Authentic Dark Teal-Navy Sidebar + Interactive Viewport */}
           <div className="grid grid-cols-1 lg:grid-cols-12">
             {/* Authentic Sidebar Matching Reference Screenshots */}
-            <aside className="lg:col-span-4 xl:col-span-3 bg-[#05101A] border-b lg:border-b-0 lg:border-r border-slate-800/90 p-3 max-h-[420px] lg:max-h-[720px] overflow-y-auto erp-scroll">
+            <aside
+              data-inner-scroll="true"
+              className="lg:col-span-4 xl:col-span-3 bg-[#05101A] border-b lg:border-b-0 lg:border-r border-slate-800/90 p-3 max-h-[420px] lg:max-h-[720px] overflow-y-auto erp-scroll"
+            >
               <div className="space-y-1.5">
                 {ERP_CATEGORIES.map((category) => {
                   const Icon = CATEGORY_ICONS[category.id] ?? Users;
@@ -386,10 +391,10 @@ export function CommandCenter({
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeSubModule.id}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -16 }}
+                  transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
                   className="flex flex-col gap-6"
                 >
               {/* Sub-Module Title & Search */}
@@ -538,7 +543,7 @@ export function CommandCenter({
 
               {/* High-Density Data Table with Empty State Support */}
               <div className="rounded-xl bg-[#0D2133] border border-slate-800 overflow-hidden">
-                <div className="overflow-x-auto">
+                <div data-inner-scroll="true" className="overflow-x-auto">
                   <table className="w-full text-left border-collapse">
                     <thead>
                       <tr className="border-b border-slate-800 bg-[#0A1928] text-[11px] font-semibold text-slate-400">
@@ -609,6 +614,7 @@ export function CommandCenter({
             </div>
           </div>
         </div>
+        </SlideReveal>
       </div>
     </section>
   );
