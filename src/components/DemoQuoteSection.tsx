@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Check, CheckCircle2, Copy, Loader2, Mail, MapPin, Phone } from 'lucide-react';
+import { Check, CheckCircle2, Copy, Loader2, Mail, MapPin, Phone, Printer } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ERP_CATEGORIES, VERTICAL_SOLUTIONS } from '../data/erpData';
 import { ParallaxBackdrop, SlideReveal } from './ScrollSlideEffects';
@@ -14,6 +14,8 @@ interface DemoQuoteSectionProps {
   onCountryChange: (country: string) => void;
   currency: string;
   onCurrencyChange: (currency: string) => void;
+  teamSize?: string;
+  onTeamSizeChange?: (size: string) => void;
 }
 
 interface ProposalReceipt {
@@ -52,13 +54,20 @@ export function DemoQuoteSection({
   onCountryChange,
   currency,
   onCurrencyChange,
+  teamSize: controlledTeamSize,
+  onTeamSizeChange,
 }: DemoQuoteSectionProps) {
   const [companyName, setCompanyName] = useState('');
   const [contactName, setContactName] = useState('');
   const [workEmail, setWorkEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [industry, setIndustry] = useState('Contracting & Manpower');
-  const [teamSize, setTeamSize] = useState('51–200');
+  const [internalTeamSize, setInternalTeamSize] = useState('51–200');
+  const teamSize = controlledTeamSize ?? internalTeamSize;
+  const setTeamSize = (nextSize: string) => {
+    setInternalTeamSize(nextSize);
+    onTeamSizeChange?.(nextSize);
+  };
   const [deployment, setDeployment] = useState('Cloud SaaS');
   const [notes, setNotes] = useState('');
 
@@ -292,17 +301,17 @@ export function DemoQuoteSection({
   return (
     <section
       id="demo-form"
-      className="relative overflow-hidden py-12 sm:py-16 bg-slate-950 text-slate-100"
+      className="relative overflow-hidden py-16 sm:py-20 lg:py-24 bg-[#040B14] border-t border-slate-800/70 text-slate-100"
     >
       {/* Smooth parallax HR consultation & onboarding background behind dark slate glass */}
       <ParallaxBackdrop
         src={DEMO_BG_IMAGE}
         alt="HR specialist conducting an enterprise onboarding session"
-        opacityClass="opacity-65"
-        scrimStyle="linear-gradient(180deg, rgba(2, 6, 23, 0.58) 0%, rgba(2, 6, 23, 0.30) 50%, rgba(2, 6, 23, 0.64) 100%)"
+        opacityClass="opacity-40"
+        scrimStyle="linear-gradient(180deg, rgba(4, 11, 20, 0.88) 0%, rgba(4, 11, 20, 0.65) 50%, rgba(4, 11, 20, 0.90) 100%)"
       />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative w-full max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-16">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <SlideReveal direction="left" className="max-w-2xl">
             <p className="text-sm font-semibold text-cyan-400">
@@ -399,6 +408,14 @@ export function DemoQuoteSection({
                 >
                   {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                   {copied ? 'Copied Brief' : 'Copy Summary'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-slate-200 bg-slate-900 border border-slate-700 hover:bg-slate-800 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer print:hidden"
+                >
+                  <Printer className="w-3.5 h-3.5" />
+                  Print Brief
                 </button>
                 <button
                   type="button"
@@ -606,7 +623,7 @@ export function DemoQuoteSection({
                     value={companyName}
                     onChange={(e) => setCompanyName(e.target.value)}
                     placeholder="Gulf Horizon Trading W.L.L."
-                    className="mt-1 w-full px-3 py-2 text-sm bg-slate-900/90 border border-slate-700 rounded-xl text-white placeholder:text-slate-500 focus:outline-none focus:bg-slate-900 focus:border-cyan-400"
+                    className="mt-1 w-full px-3 py-2 text-base sm:text-sm bg-slate-900/90 border border-slate-700 rounded-xl text-white placeholder:text-slate-500 focus:outline-none focus:bg-slate-900 focus:border-cyan-400"
                   />
                 </label>
 
@@ -618,7 +635,7 @@ export function DemoQuoteSection({
                     value={contactName}
                     onChange={(e) => setContactName(e.target.value)}
                     placeholder="Tariq Al-Mansoori"
-                    className="mt-1 w-full px-3 py-2 text-sm bg-slate-900/90 border border-slate-700 rounded-xl text-white placeholder:text-slate-500 focus:outline-none focus:bg-slate-900 focus:border-cyan-400"
+                    className="mt-1 w-full px-3 py-2 text-base sm:text-sm bg-slate-900/90 border border-slate-700 rounded-xl text-white placeholder:text-slate-500 focus:outline-none focus:bg-slate-900 focus:border-cyan-400"
                   />
                 </label>
               </div>
@@ -632,7 +649,7 @@ export function DemoQuoteSection({
                     value={workEmail}
                     onChange={(e) => setWorkEmail(e.target.value)}
                     placeholder="ops@company.qa"
-                    className="mt-1 w-full px-3 py-2 text-sm bg-slate-900/90 border border-slate-700 rounded-xl text-white placeholder:text-slate-500 focus:outline-none focus:bg-slate-900 focus:border-cyan-400"
+                    className="mt-1 w-full px-3 py-2 text-base sm:text-sm bg-slate-900/90 border border-slate-700 rounded-xl text-white placeholder:text-slate-500 focus:outline-none focus:bg-slate-900 focus:border-cyan-400"
                   />
                 </label>
 
@@ -644,7 +661,7 @@ export function DemoQuoteSection({
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+974 5512 3456"
-                    className="mt-1 w-full px-3 py-2 text-sm bg-slate-900/90 border border-slate-700 rounded-xl text-white placeholder:text-slate-500 focus:outline-none focus:bg-slate-900 focus:border-cyan-400"
+                    className="mt-1 w-full px-3 py-2 text-base sm:text-sm bg-slate-900/90 border border-slate-700 rounded-xl text-white placeholder:text-slate-500 focus:outline-none focus:bg-slate-900 focus:border-cyan-400"
                   />
                 </label>
               </div>
@@ -668,7 +685,7 @@ export function DemoQuoteSection({
                         onCurrencyChange(currencyMap[nextCountry]);
                       }
                     }}
-                    className="mt-1 w-full px-3 py-2 text-sm bg-slate-900/90 border border-slate-700 rounded-xl text-white [color-scheme:dark] focus:outline-none focus:bg-slate-900 focus:border-cyan-400"
+                    className="mt-1 w-full px-3 py-2 text-base sm:text-sm bg-slate-900/90 border border-slate-700 rounded-xl text-white [color-scheme:dark] focus:outline-none focus:bg-slate-900 focus:border-cyan-400"
                   >
                     {COUNTRIES.map((c) => (
                       <option key={c} value={c}>
@@ -683,7 +700,7 @@ export function DemoQuoteSection({
                   <select
                     value={industry}
                     onChange={(e) => setIndustry(e.target.value)}
-                    className="mt-1 w-full px-3 py-2 text-sm bg-slate-900/90 border border-slate-700 rounded-xl text-white [color-scheme:dark] focus:outline-none focus:bg-slate-900 focus:border-cyan-400"
+                    className="mt-1 w-full px-3 py-2 text-base sm:text-sm bg-slate-900/90 border border-slate-700 rounded-xl text-white [color-scheme:dark] focus:outline-none focus:bg-slate-900 focus:border-cyan-400"
                   >
                     <option>Contracting &amp; Manpower</option>
                     <option>Trading &amp; Distribution</option>
@@ -695,13 +712,13 @@ export function DemoQuoteSection({
                 </label>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <label className="block">
                   <span className="text-xs font-semibold text-slate-200">Team Size</span>
                   <select
                     value={teamSize}
                     onChange={(e) => setTeamSize(e.target.value)}
-                    className="mt-1 w-full px-3 py-2 text-sm bg-slate-900/90 border border-slate-700 rounded-xl text-white [color-scheme:dark] focus:outline-none focus:bg-slate-900 focus:border-cyan-400"
+                    className="mt-1 w-full px-3 py-2 text-base sm:text-sm bg-slate-900/90 border border-slate-700 rounded-xl text-white [color-scheme:dark] focus:outline-none focus:bg-slate-900 focus:border-cyan-400"
                   >
                     {TEAM_SIZES.map((size) => (
                       <option key={size} value={size}>
@@ -716,7 +733,7 @@ export function DemoQuoteSection({
                   <select
                     value={currency}
                     onChange={(e) => onCurrencyChange(e.target.value)}
-                    className="mt-1 w-full px-3 py-2 text-sm bg-slate-900/90 border border-slate-700 rounded-xl text-white [color-scheme:dark] focus:outline-none focus:bg-slate-900 focus:border-cyan-400"
+                    className="mt-1 w-full px-3 py-2 text-base sm:text-sm bg-slate-900/90 border border-slate-700 rounded-xl text-white [color-scheme:dark] focus:outline-none focus:bg-slate-900 focus:border-cyan-400"
                   >
                     {CURRENCIES.map((cur) => (
                       <option key={cur} value={cur}>
@@ -729,7 +746,7 @@ export function DemoQuoteSection({
 
               <div>
                 <span className="text-xs font-semibold text-slate-200">Preferred Deployment</span>
-                <div className="mt-1.5 grid grid-cols-2 gap-2">
+                <div className="mt-1.5 grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {DEPLOYMENTS.map((dep) => (
                     <button
                       key={dep}
@@ -756,7 +773,7 @@ export function DemoQuoteSection({
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="E.g., TallyPrime voucher sync, biometric device count, custom approval hierarchy..."
-                  className="mt-1 w-full px-3 py-2 text-sm bg-slate-900/90 border border-slate-700 rounded-xl text-white placeholder:text-slate-500 focus:outline-none focus:bg-slate-900 focus:border-cyan-400"
+                  className="mt-1 w-full px-3 py-2 text-base sm:text-sm bg-slate-900/90 border border-slate-700 rounded-xl text-white placeholder:text-slate-500 focus:outline-none focus:bg-slate-900 focus:border-cyan-400"
                 />
               </label>
 

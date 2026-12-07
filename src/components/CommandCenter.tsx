@@ -34,6 +34,7 @@ interface CommandCenterProps {
   onSelectModule: (categoryId: string, subModuleId: string) => void;
   selectedQuoteModules: string[];
   onToggleQuoteModule: (categoryId: string) => void;
+  onOpenQuickSearch?: () => void;
 }
 
 const CATEGORY_ICONS: Record<string, typeof Users> = {
@@ -83,6 +84,7 @@ export function CommandCenter({
   onSelectModule,
   selectedQuoteModules,
   onToggleQuoteModule,
+  onOpenQuickSearch,
 }: CommandCenterProps) {
   const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({
     hr: true,
@@ -214,9 +216,9 @@ export function CommandCenter({
   return (
     <section
       id="command-center"
-      className="py-10 sm:py-14 bg-slate-950/82 text-slate-100 min-h-full flex items-center"
+      className="py-16 sm:py-20 lg:py-24 bg-[#040B14] border-t border-slate-800/70 text-slate-100"
     >
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-16">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
           <SlideReveal direction="left">
             <p className="text-xs sm:text-sm font-medium text-cyan-400">
@@ -271,7 +273,17 @@ export function CommandCenter({
               </span>
             </div>
 
-            <div className="flex items-center gap-3 shrink-0">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 shrink-0">
+              {onOpenQuickSearch && (
+                <button
+                  type="button"
+                  onClick={onOpenQuickSearch}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-200 bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-cyan-400/50 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <Search className="w-3.5 h-3.5 text-cyan-400" />
+                  <span>Jump to Module</span>
+                </button>
+              )}
               <span className="text-xs font-mono px-2.5 py-1 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30 whitespace-nowrap">
                 Sample Preview Data
               </span>
@@ -294,7 +306,7 @@ export function CommandCenter({
             {/* Authentic Sidebar Matching Reference Screenshots */}
             <aside
               data-inner-scroll="true"
-              className="lg:col-span-4 xl:col-span-3 bg-[#05101A] border-b lg:border-b-0 lg:border-r border-slate-800/90 p-3 max-h-[420px] lg:max-h-[720px] overflow-y-auto erp-scroll"
+              className="lg:col-span-4 xl:col-span-3 bg-[#05101A] border-b lg:border-b-0 lg:border-r border-slate-800/90 p-3 max-h-[300px] sm:max-h-[380px] lg:max-h-[720px] overflow-y-auto erp-scroll"
             >
               <div className="space-y-1.5">
                 {ERP_CATEGORIES.map((category) => {
@@ -419,7 +431,7 @@ export function CommandCenter({
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Filter preview rows..."
                     aria-label="Filter preview rows"
-                    className="w-full pl-9 pr-3 py-2 text-xs bg-slate-900/90 border border-slate-700 rounded-lg text-white placeholder:text-slate-400 focus:outline-none focus:border-cyan-400"
+                    className="w-full pl-9 pr-3 py-2 text-base sm:text-xs bg-slate-900/90 border border-slate-700 rounded-lg text-white placeholder:text-slate-400 focus:outline-none focus:border-cyan-400"
                   />
                 </div>
               </div>
@@ -501,7 +513,7 @@ export function CommandCenter({
                       <p className="text-xs font-medium text-indigo-300">
                         Interactive Law No. 14 Gratuity Estimator
                       </p>
-                      <div className="mt-3 grid grid-cols-2 gap-3">
+                      <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <label className="block">
                           <span className="text-xs text-slate-300">Basic Salary (QAR)</span>
                           <input
@@ -511,7 +523,7 @@ export function CommandCenter({
                             step={500}
                             value={eosbBasicSalary}
                             onChange={(e) => setEosbBasicSalary(Math.max(1000, Number(e.target.value) || 0))}
-                            className="mt-1 w-full px-2.5 py-1.5 text-sm font-mono tabular-nums bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-cyan-400"
+                            className="mt-1 w-full px-2.5 py-1.5 text-base sm:text-sm font-mono tabular-nums bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-cyan-400"
                           />
                         </label>
                         <label className="block">
@@ -523,7 +535,7 @@ export function CommandCenter({
                             step={0.5}
                             value={eosbYears}
                             onChange={(e) => setEosbYears(Math.max(1, Number(e.target.value) || 1))}
-                            className="mt-1 w-full px-2.5 py-1.5 text-sm font-mono tabular-nums bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-cyan-400"
+                            className="mt-1 w-full px-2.5 py-1.5 text-base sm:text-sm font-mono tabular-nums bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-cyan-400"
                           />
                         </label>
                       </div>

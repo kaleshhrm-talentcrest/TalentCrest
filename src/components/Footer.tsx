@@ -13,9 +13,9 @@ export function Footer({ onNavigate }: FooterProps) {
   };
 
   return (
-    <footer className="bg-slate-950/84 text-slate-400 border-t border-slate-800/80 py-12">
+    <footer className="bg-[#040B14] text-slate-400 border-t border-slate-800/80 py-14">
       <SlideReveal direction="up" distance={20}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-slate-800">
             <div className="md:col-span-5">
               <a

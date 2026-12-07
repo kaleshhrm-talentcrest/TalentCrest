@@ -1,12 +1,11 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
 
 interface NavbarProps {
   onBookDemo: () => void;
   onNavigate?: (sectionId: string) => void;
-  activeSlideId?: string;
-  slideProgress?: number;
+  activeSectionId?: string;
 }
 
 const NAV_LINKS = [
@@ -36,10 +35,15 @@ function WhatsAppIcon({ className = 'w-4 h-4' }: { className?: string }) {
 export function Navbar({
   onBookDemo,
   onNavigate,
-  activeSlideId = 'top',
-  slideProgress = 0.125,
+  activeSectionId = 'top',
 }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
   const handleAnchorClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -51,24 +55,24 @@ export function Navbar({
   };
 
   return (
-    <header className="relative z-40 h-16 shrink-0 bg-slate-950/92 backdrop-blur-md border-b border-slate-800/90">
-      <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 lg:gap-6">
+    <header className="sticky top-0 z-40 h-14 sm:h-16 bg-[#040B14]/92 backdrop-blur-md border-b border-slate-800/80">
+      <div className="w-full max-w-[1800px] mx-auto h-full px-3 sm:px-6 lg:px-10 xl:px-14 flex items-center justify-between gap-2 sm:gap-6">
         {/* Zone 1: Single text element wordmark */}
         <a
           href="#top"
           onClick={(e) => handleAnchorClick(e, '#top')}
-          className="font-display text-xl font-extrabold tracking-tight text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded"
+          className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded"
         >
           TalentCrest
         </a>
 
         {/* Zone 2: Concise single-line text navigation links */}
-        <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <nav className="hidden lg:flex items-center gap-6 xl:gap-8 text-sm font-medium text-slate-300">
           {NAV_LINKS.map((item) => {
             const targetId = item.href.slice(1);
             const isActive =
-              activeSlideId === targetId ||
-              (targetId === 'locations' && activeSlideId === 'regional-office');
+              activeSectionId === targetId ||
+              (targetId === 'locations' && activeSectionId === 'regional-office');
             return (
               <a
                 key={item.href}
@@ -87,15 +91,15 @@ export function Navbar({
         </nav>
 
         {/* Zone 3: Top-right one-click WhatsApp enquiry + Primary CTA + mobile toggle */}
-        <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
           <a
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="WhatsApp enquiry +97477299495"
-            className="inline-flex items-center gap-2 px-3 py-2 text-xs sm:text-sm font-semibold text-emerald-300 bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+            className="inline-flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-1.5 sm:py-2 text-[11px] sm:text-sm font-semibold text-emerald-300 bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
           >
-            <WhatsAppIcon className="w-4 h-4 text-[#25D366] shrink-0" />
+            <WhatsAppIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#25D366] shrink-0" />
             <span className="font-mono tabular-nums">+97477299495</span>
           </a>
 
@@ -115,19 +119,17 @@ export function Navbar({
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-slate-200 hover:bg-slate-800 transition-colors cursor-pointer"
+            className="lg:hidden inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-lg text-slate-200 hover:bg-slate-800 transition-colors cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
 
-      {/* Slide Progress Hairline */}
+      {/* Native Continuous Scroll Progress Hairline */}
       <motion.div
         aria-hidden="true"
-        animate={{ scaleX: Math.max(0.08, Math.min(1, slideProgress)) }}
-        transition={{ type: 'spring', stiffness: 220, damping: 28 }}
-        style={{ transformOrigin: '0% 50%' }}
+        style={{ scaleX: smoothProgress, transformOrigin: '0% 50%' }}
         className="h-[2px] w-full bg-gradient-to-r from-cyan-400 via-indigo-400 to-emerald-400"
       />
 
@@ -138,7 +140,7 @@ export function Navbar({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:hidden bg-slate-950 border-b border-slate-800 px-4 py-4 shadow-2xl"
+            className="lg:hidden bg-[#040B14] border-b border-slate-800 px-4 py-4 shadow-2xl"
           >
             <nav className="flex flex-col gap-2">
               {NAV_LINKS.map((item) => (
@@ -150,7 +152,7 @@ export function Navbar({
                     setMobileOpen(false);
                   }}
                   className={`px-3 py-2.5 text-sm font-medium rounded-lg ${
-                    activeSlideId === item.href.slice(1)
+                    activeSectionId === item.href.slice(1)
                       ? 'bg-cyan-500/15 text-cyan-300'
                       : 'text-slate-200 hover:bg-slate-900 hover:text-cyan-300'
                   }`}

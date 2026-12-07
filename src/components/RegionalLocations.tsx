@@ -189,9 +189,9 @@ export function RegionalLocations({
   return (
     <section
       id="locations"
-      className="py-12 sm:py-16 bg-slate-950/84 text-white min-h-full flex items-center"
+      className="py-16 sm:py-20 lg:py-24 bg-[#07111F] border-t border-slate-800/70 text-white"
     >
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-16">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <SlideReveal direction="left" className="max-w-2xl">
             <p className="text-sm font-semibold text-cyan-400">
@@ -227,9 +227,10 @@ export function RegionalLocations({
               <motion.button
                 key={loc.id}
                 type="button"
-                initial={{ opacity: 0, x: 24 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.4, delay: 0.08 + index * 0.05, ease: EASE_OUT }}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.4, delay: index * 0.05, ease: EASE_OUT }}
                 whileHover={{ y: -4 }}
                 whileTap={{ scale: 0.99 }}
                 onClick={() => handleSelect(loc.id)}
@@ -282,15 +283,16 @@ export function RegionalLocations({
           {PLATFORM_OVERVIEW_CARDS.map((item, idx) => (
             <motion.div
               key={item.label}
-              initial={{ opacity: 0, x: 22 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.4, delay: 0.16 + idx * 0.05, ease: EASE_OUT }}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.4, delay: idx * 0.05, ease: EASE_OUT }}
               whileHover={{ y: -4 }}
               className={`bg-slate-900/90 border border-slate-800 ${item.hoverBorder} rounded-xl p-5 flex flex-col justify-between transition-colors`}
             >
               <div>
                 <p
-                  className={`font-display text-base xl:text-[17px] font-bold tabular-nums tracking-tight whitespace-nowrap truncate ${item.accentClass}`}
+                  className={`font-display text-sm lg:text-[13px] xl:text-base 2xl:text-[17px] font-bold tabular-nums tracking-tight whitespace-nowrap truncate ${item.accentClass}`}
                   title={item.value}
                 >
                   {item.value}
@@ -318,9 +320,9 @@ export function CountrySpotlight({
   return (
     <section
       id="regional-office"
-      className="py-12 sm:py-16 bg-slate-950/84 text-white min-h-full flex items-center"
+      className="py-16 sm:py-20 lg:py-24 bg-[#07111F] border-t border-slate-800/70 text-white"
     >
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-16">
         <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
           <SlideReveal direction="left">
             <p className="text-xs sm:text-sm font-semibold text-cyan-400">

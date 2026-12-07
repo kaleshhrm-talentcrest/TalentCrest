@@ -54,9 +54,9 @@ export function VerticalSolutions({
   return (
     <section
       id="solutions"
-      className="py-12 sm:py-16 bg-slate-950/82 text-slate-100 min-h-full"
+      className="py-16 sm:py-20 lg:py-24 bg-[#07111F] border-t border-slate-800/70 text-slate-100"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-16">
         <SlideReveal direction="left" className="max-w-3xl">
           <p className="text-sm font-semibold text-cyan-400">
             Specialized &amp; Vertical Software Solutions
@@ -74,7 +74,10 @@ export function VerticalSolutions({
         </SlideReveal>
 
         {/* Interactive Use-Case Preview Spotlight */}
-        <div className="mt-10 rounded-2xl bg-[#07131E] border border-slate-800 p-6 sm:p-8">
+        <div
+          id="solutions-spotlight"
+          className="mt-10 rounded-2xl bg-[#091826] border border-slate-800 p-6 sm:p-8 scroll-mt-20"
+        >
           <AnimatePresence mode="wait">
             <motion.div
               key={activeSolution.id}
@@ -197,9 +200,10 @@ export function VerticalSolutions({
             return (
               <motion.article
                 key={sol.id}
-                initial={{ opacity: 0, x: 22 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.38, delay: Math.min(idx * 0.04, 0.24), ease: [0.16, 1, 0.3, 1] }}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.08 }}
+                transition={{ duration: 0.36, delay: Math.min(idx * 0.035, 0.2), ease: [0.16, 1, 0.3, 1] }}
                 whileHover={{ y: -4 }}
                 className={`rounded-2xl p-5 flex flex-col justify-between transition-colors border ${
                   isPreviewing
@@ -237,7 +241,12 @@ export function VerticalSolutions({
                 <div className="mt-5 pt-3 border-t border-slate-800 flex items-center justify-between gap-2">
                   <button
                     type="button"
-                    onClick={() => setActivePreviewId(sol.id)}
+                    onClick={() => {
+                      setActivePreviewId(sol.id);
+                      document
+                        .getElementById('solutions-spotlight')
+                        ?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }}
                     className={`text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       isPreviewing ? 'text-cyan-300' : 'text-slate-300 hover:text-white'
                     }`}
