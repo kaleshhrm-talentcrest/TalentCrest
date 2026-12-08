@@ -295,6 +295,11 @@ export function ModuleExplorer({
                       <h3 className="mt-4 font-display text-xl font-bold text-white group-hover:text-cyan-200 transition-colors">
                         {cat.name}
                       </h3>
+                      {(cat.id === 'hr' || cat.id === 'procurement') && (
+                        <p className="mt-1.5 text-xs font-semibold text-amber-300">
+                          Limited-Time Offer · Up to 75% OFF
+                        </p>
+                      )}
                       <p className="mt-2 text-sm text-slate-300 leading-relaxed">{cat.tagline}</p>
 
                       <ul className="mt-5 pt-4 border-t border-slate-800/90 space-y-2">

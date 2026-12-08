@@ -158,7 +158,6 @@ export default function App() {
           <HeroSection
             onBookDemo={() => navigateToId('demo-form')}
             onExploreModules={() => navigateToId('core-erp')}
-            onOpenQuickSearch={() => setQuickNavOpen(true)}
           />
 
           <RegionalLocations

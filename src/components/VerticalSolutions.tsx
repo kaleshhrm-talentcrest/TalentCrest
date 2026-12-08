@@ -227,6 +227,14 @@ export function VerticalSolutions({
                     {sol.name}
                   </h3>
                   <p className="mt-1 text-xs text-slate-400">{sol.sector}</p>
+                  {(sol.id === 'procurement-sales' ||
+                    sol.id === 'garage' ||
+                    sol.id === 'real-estate' ||
+                    sol.id === 'website-creation') && (
+                    <p className="mt-1.5 text-xs font-semibold text-amber-300">
+                      Limited-Time Offer · Up to 75% OFF
+                    </p>
+                  )}
                   <p className="mt-3 text-xs text-slate-300 leading-relaxed">{sol.tagline}</p>
 
                   <ul className="mt-4 pt-3 border-t border-slate-800/90 space-y-1.5">

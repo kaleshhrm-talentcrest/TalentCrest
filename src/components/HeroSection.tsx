@@ -1,11 +1,10 @@
 import { useState } from 'react';
-import { ArrowRight, BadgePercent, Layers, Search } from 'lucide-react';
+import { ArrowRight, BadgePercent, Layers } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 
 interface HeroSectionProps {
   onBookDemo: () => void;
   onExploreModules: () => void;
-  onOpenQuickSearch: () => void;
 }
 
 const HERO_IMAGE_PATH = '/src/assets/images/talentcrest_exec_laptop_v2_1796410666247.jpg';
@@ -15,7 +14,6 @@ const EASE_OUT = [0.16, 1, 0.3, 1] as const;
 export function HeroSection({
   onBookDemo,
   onExploreModules,
-  onOpenQuickSearch,
 }: HeroSectionProps) {
   const [imgFailed, setImgFailed] = useState(false);
   const shouldReduceMotion = useReducedMotion();
@@ -83,7 +81,7 @@ export function HeroSection({
               industry solutions.
             </p>
 
-            {/* Animated HRM ERP Promotional Offer Badge */}
+            {/* Animated Limited-Time Offer Badge */}
             <motion.button
               type="button"
               onClick={onBookDemo}
@@ -92,7 +90,7 @@ export function HeroSection({
               transition={{ duration: 0.45, delay: 0.1, ease: EASE_OUT }}
               whileHover={{ y: -3, scale: 1.015 }}
               whileTap={{ scale: 0.98 }}
-              className="group relative mt-6 w-full sm:w-auto overflow-hidden rounded-2xl border-2 border-amber-400/70 bg-gradient-to-r from-amber-500/25 via-slate-900/95 to-cyan-500/20 px-4 py-3.5 sm:px-6 sm:py-4 text-left shadow-xl shadow-amber-500/15 hover:border-amber-300 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              className="group relative mt-6 w-full overflow-hidden rounded-2xl border-2 border-amber-400/70 bg-gradient-to-r from-amber-500/25 via-slate-900/95 to-cyan-500/20 px-4 py-3.5 sm:px-5 sm:py-4 text-left shadow-xl shadow-amber-500/15 hover:border-amber-300 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
             >
               <motion.span
                 aria-hidden="true"
@@ -107,20 +105,23 @@ export function HeroSection({
                 className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-amber-200/30 to-transparent skew-x-[-18deg]"
               />
               <span className="relative flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 sm:gap-4">
-                <span className="flex items-center gap-3 sm:gap-3.5">
+                <span className="flex items-start sm:items-center gap-3 sm:gap-3.5 min-w-0 flex-1">
                   <motion.span
                     animate={{ rotate: [0, -6, 6, 0] }}
                     transition={{ duration: 3.2, repeat: Infinity, repeatDelay: 2, ease: 'easeInOut' }}
-                    className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center shrink-0 shadow-md shadow-amber-500/30"
+                    className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center shrink-0 shadow-md shadow-amber-500/30 mt-0.5 sm:mt-0"
                   >
                     <BadgePercent className="w-5 h-5 sm:w-6 sm:h-6" />
                   </motion.span>
-                  <span>
+                  <span className="min-w-0">
                     <span className="block font-display text-lg sm:text-2xl font-extrabold tracking-tight text-amber-300 leading-tight">
-                      Up to 75% OFF
+                      Up to 75% OFF — Limited-Time Offer
                     </span>
-                    <span className="mt-0.5 block text-xs sm:text-base font-semibold text-white">
-                      Limited-Time Offer on HRM ERP Software
+                    <span className="mt-1 block text-xs sm:text-base font-bold text-white leading-snug">
+                      Complete ERP Software &amp; Custom Website Design Services
+                    </span>
+                    <span className="mt-1 block text-xs sm:text-sm font-medium text-amber-100/90 leading-snug">
+                      HRM · Procurement &amp; Sales · Garage · Real Estate ERP · Business Websites
                     </span>
                   </span>
                 </span>
@@ -156,18 +157,6 @@ export function HeroSection({
                 <Layers className="w-4 h-4 text-cyan-300" />
                 Explore All Modules
               </motion.button>
-
-              <button
-                type="button"
-                onClick={onOpenQuickSearch}
-                className="inline-flex items-center gap-2 px-3.5 py-3 text-xs sm:text-sm font-medium text-slate-300 hover:text-cyan-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-xl"
-              >
-                <Search className="w-4 h-4 text-cyan-400" />
-                <span>Module Finder</span>
-                <kbd className="hidden md:inline-block px-1.5 py-0.5 text-[11px] font-mono text-slate-400 bg-slate-900 border border-slate-700 rounded">
-                  Ctrl+K
-                </kbd>
-              </button>
             </div>
           </motion.div>
 
