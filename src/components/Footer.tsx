@@ -27,7 +27,7 @@ export function Footer({ onNavigate }: FooterProps) {
               </a>
               <p className="mt-3 text-sm text-slate-400 leading-relaxed max-w-sm">
                 All-in-One Enterprise Management ERP &amp; Business Software Suite built for high-accountability
-                workforce, payroll, compliance, finance, and vertical operations.
+                workforce, payroll, compliance, accounting, finance, and vertical operations.
               </p>
               <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-200">
                 <a
@@ -80,6 +80,11 @@ export function Footer({ onNavigate }: FooterProps) {
                 </li>
                 <li>
                   <a href="#core-erp" onClick={(e) => handleAnchor(e, 'core-erp')} className="hover:text-white transition-colors">
+                    Accounting, General Ledger &amp; Tax
+                  </a>
+                </li>
+                <li>
+                  <a href="#core-erp" onClick={(e) => handleAnchor(e, 'core-erp')} className="hover:text-white transition-colors">
                     Projects, Sales &amp; Purchase Mgmt
                   </a>
                 </li>
@@ -97,36 +102,26 @@ export function Footer({ onNavigate }: FooterProps) {
             </div>
 
             <div className="md:col-span-4">
-              <h3 className="text-xs font-semibold text-white">Specialized Software Solutions</h3>
+              <h3 className="text-xs font-semibold text-white">Our Solutions</h3>
               <ul className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                 <li>
                   <a href="#solutions" onClick={(e) => handleAnchor(e, 'solutions')} className="hover:text-white transition-colors">
-                    Procurement &amp; Sales
+                    HR &amp; Payroll
                   </a>
                 </li>
                 <li>
                   <a href="#solutions" onClick={(e) => handleAnchor(e, 'solutions')} className="hover:text-white transition-colors">
-                    TallyPrime Accounting
+                    Accounting &amp; Finance
                   </a>
                 </li>
                 <li>
                   <a href="#solutions" onClick={(e) => handleAnchor(e, 'solutions')} className="hover:text-white transition-colors">
-                    Garage Management
+                    Sales &amp; Procurement
                   </a>
                 </li>
                 <li>
                   <a href="#solutions" onClick={(e) => handleAnchor(e, 'solutions')} className="hover:text-white transition-colors">
-                    Recruitment ATS
-                  </a>
-                </li>
-                <li>
-                  <a href="#solutions" onClick={(e) => handleAnchor(e, 'solutions')} className="hover:text-white transition-colors">
-                    Manpower Supply
-                  </a>
-                </li>
-                <li>
-                  <a href="#solutions" onClick={(e) => handleAnchor(e, 'solutions')} className="hover:text-white transition-colors">
-                    Contract &amp; Project ERP
+                    CRM
                   </a>
                 </li>
                 <li>
@@ -136,12 +131,22 @@ export function Footer({ onNavigate }: FooterProps) {
                 </li>
                 <li>
                   <a href="#solutions" onClick={(e) => handleAnchor(e, 'solutions')} className="hover:text-white transition-colors">
-                    Customised Software
+                    Garage Management
                   </a>
                 </li>
                 <li>
                   <a href="#solutions" onClick={(e) => handleAnchor(e, 'solutions')} className="hover:text-white transition-colors">
-                    Customised Website Creation
+                    Manpower Management
+                  </a>
+                </li>
+                <li>
+                  <a href="#solutions" onClick={(e) => handleAnchor(e, 'solutions')} className="hover:text-white transition-colors">
+                    Fleet Management
+                  </a>
+                </li>
+                <li>
+                  <a href="#solutions" onClick={(e) => handleAnchor(e, 'solutions')} className="hover:text-white transition-colors">
+                    Custom Website Design
                   </a>
                 </li>
               </ul>

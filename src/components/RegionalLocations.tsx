@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowRight, Building2, CheckCircle2, Globe2, MapPin } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { SlideReveal } from './ScrollSlideEffects';
+import { ERP_CATEGORIES } from '../data/erpData';
 
 export interface RegionalLocation {
   id: 'qatar' | 'uae' | 'kuwait' | 'oman' | 'india';
@@ -142,18 +143,21 @@ interface CountrySpotlightProps {
 
 const EASE_OUT = [0.16, 1, 0.3, 1] as const;
 
+const CORE_SUITE_COUNT = ERP_CATEGORIES.length;
+const CORE_MODULE_COUNT = ERP_CATEGORIES.reduce((total, cat) => total + cat.subModules.length, 0);
+
 const PLATFORM_OVERVIEW_CARDS = [
   {
-    value: '12 Suites · 38 Modules',
+    value: `${CORE_SUITE_COUNT} Suites · ${CORE_MODULE_COUNT} Modules`,
     label: 'Core Enterprise ERP',
-    detail: 'HR, WPS Payroll, Projects, Sales, Purchase, Assets, Finance & Self-Service',
+    detail: 'HR, WPS Payroll, Accounting, Finance, Projects, Sales, Purchase & Self-Service',
     accentClass: 'text-cyan-300',
     hoverBorder: 'hover:border-cyan-400/50',
   },
   {
-    value: '9 Vertical Apps',
-    label: 'Industry-Ready Software',
-    detail: 'Garage, Manpower, Real Estate, Contracts, TallyPrime, Websites & Custom',
+    value: '9 Business Solutions',
+    label: 'Our Solutions Suite',
+    detail: 'HR & Payroll, Accounting, Sales, CRM, Real Estate, Garage, Manpower, Fleet & Websites',
     accentClass: 'text-indigo-300',
     hoverBorder: 'hover:border-indigo-400/50',
   },

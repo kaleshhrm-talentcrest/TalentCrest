@@ -211,7 +211,7 @@ export function QuickNavigator({
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search 38+ ERP modules, WPS, EOSB, Garage, TallyPrime, Qatar, UAE..."
+                placeholder="Search 50+ ERP modules, Accounting, CRM, Fleet, Garage, Real Estate, Qatar, UAE..."
                 aria-label="Search ERP modules and solutions"
                 className="w-full bg-transparent text-base sm:text-sm text-white placeholder:text-slate-400 focus:outline-none"
               />

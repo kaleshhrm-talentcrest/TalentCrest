@@ -6,6 +6,7 @@ import {
   BarChart3,
   Boxes,
   Briefcase,
+  Calculator,
   Check,
   FileSpreadsheet,
   Image as ImageIcon,
@@ -46,7 +47,7 @@ const FILTER_TABS: Array<{ id: ExplorerFilter; label: string }> = [
   { id: 'all', label: 'All Suites' },
   { id: 'hr-payroll', label: 'HR & Payroll' },
   { id: 'operations-fleet', label: 'Assets & Fleet' },
-  { id: 'finance-procurement', label: 'Finance & PR/LPO' },
+  { id: 'finance-procurement', label: 'Finance, Accounting & PR/LPO' },
   { id: 'compliance-self-service', label: 'Compliance & Self-Service' },
   { id: 'commercial-projects', label: 'Projects, Sales & Purchase' },
 ];
@@ -59,6 +60,7 @@ const CATEGORY_ICONS: Record<string, typeof Users> = {
   assets: Boxes,
   procurement: ShoppingCart,
   finance: Landmark,
+  accounting: Calculator,
   vehicles: Truck,
   compliance: ShieldCheck,
   reports: BarChart3,
@@ -155,7 +157,7 @@ export function ModuleExplorer({
               className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-white"
               style={{ textWrap: 'balance' }}
             >
-              Twelve Integrated Operational Suites, Zero Silos
+              Thirteen Integrated Operational Suites, Zero Silos
             </h2>
             <p className="mt-3 text-base text-slate-300 leading-relaxed">
               Every module shares one employee master, one QAR multi-currency ledger, and one approval engine.
@@ -357,7 +359,7 @@ export function ModuleExplorer({
           <div className="mt-8 rounded-2xl border border-slate-800 bg-[#081523]/92 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <p className="text-xs sm:text-sm text-slate-300">
               <span className="font-mono font-bold text-cyan-300 tabular-nums">
-                {selectedQuoteModules.length} / 12
+                {selectedQuoteModules.length} / {ERP_CATEGORIES.length}
               </span>{' '}
               Core ERP Suites selected in your proposal builder.
             </p>

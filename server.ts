@@ -44,6 +44,7 @@ const ALLOWED_CORE_MODULES = new Set([
   'assets',
   'procurement',
   'finance',
+  'accounting',
   'vehicles',
   'compliance',
   'reports',
@@ -53,15 +54,19 @@ const ALLOWED_CORE_MODULES = new Set([
   'purchase-mgmt',
 ]);
 const ALLOWED_VERTICALS = new Set([
+  'hr-payroll',
+  'accounting-finance',
   'procurement-sales',
-  'tallyprime',
-  'garage',
-  'recruitment',
-  'manpower',
-  'contracts',
+  'crm',
   'real-estate',
-  'customised',
+  'garage',
+  'manpower',
+  'fleet-management',
   'website-creation',
+  'tallyprime',
+  'recruitment',
+  'contracts',
+  'customised',
 ]);
 
 const inquiries: StoredInquiry[] = [];
@@ -242,9 +247,15 @@ function buildRolloutPlan(
   phases: Array<{ phase: string; window: string; focus: string }>;
 } {
   const totalScope = coreModules.length + verticalSolutions.length;
-  const hasCustom = verticalSolutions.includes('customised');
-  const hasTally = verticalSolutions.includes('tallyprime');
-  const hasCompliance = coreModules.includes('compliance') || coreModules.includes('payroll');
+  const hasCustom = verticalSolutions.includes('website-creation') || verticalSolutions.includes('customised');
+  const hasTally =
+    verticalSolutions.includes('accounting-finance') ||
+    verticalSolutions.includes('tallyprime') ||
+    coreModules.includes('accounting');
+  const hasCompliance =
+    coreModules.includes('compliance') ||
+    coreModules.includes('payroll') ||
+    verticalSolutions.includes('hr-payroll');
 
   let baseWeeks = 2;
   if (totalScope >= 5) baseWeeks += 1;

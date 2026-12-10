@@ -2,15 +2,15 @@ import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { SlideReveal } from './ScrollSlideEffects';
 import {
-  Briefcase,
   Building2,
   Calculator,
   Check,
-  Code2,
-  FileSpreadsheet,
   Globe,
+  Handshake,
   HardHat,
   ShoppingBag,
+  Truck,
+  Users,
   Wrench,
 } from 'lucide-react';
 import {
@@ -26,14 +26,14 @@ interface VerticalSolutionsProps {
 }
 
 const SOLUTION_ICONS: Record<string, typeof ShoppingBag> = {
+  'hr-payroll': Users,
+  'accounting-finance': Calculator,
   'procurement-sales': ShoppingBag,
-  tallyprime: Calculator,
-  garage: Wrench,
-  recruitment: Briefcase,
-  manpower: HardHat,
-  contracts: FileSpreadsheet,
+  crm: Handshake,
   'real-estate': Building2,
-  customised: Code2,
+  garage: Wrench,
+  manpower: HardHat,
+  'fleet-management': Truck,
   'website-creation': Globe,
 };
 
@@ -59,17 +59,17 @@ export function VerticalSolutions({
       <div className="w-full max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-16">
         <SlideReveal direction="left" className="max-w-3xl">
           <p className="text-sm font-semibold text-cyan-400">
-            Specialized &amp; Vertical Software Solutions
+            Our Solutions
           </p>
           <h2
             className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-white"
             style={{ textWrap: 'balance' }}
           >
-            Nine Industry-Specific Solutions Built on the Same Core Ledger
+            Nine Business Solutions Built on One Unified Platform
           </h2>
           <p className="mt-3 text-base text-slate-300 leading-relaxed">
-            Extend TalentCrest with dedicated software for trading, TallyPrime accounting, automotive garages,
-            recruitment agencies, manpower supply, EPC contracts, real estate portfolios, bespoke engineering, or customised website creation.
+            Run HR &amp; Payroll, Accounting &amp; Finance, Sales &amp; Procurement, CRM, Real Estate, Garage,
+            Manpower, Fleet Management, and Custom Website Design seamlessly under one roof.
           </p>
         </SlideReveal>
 
@@ -227,7 +227,8 @@ export function VerticalSolutions({
                     {sol.name}
                   </h3>
                   <p className="mt-1 text-xs text-slate-400">{sol.sector}</p>
-                  {(sol.id === 'procurement-sales' ||
+                  {(sol.id === 'hr-payroll' ||
+                    sol.id === 'procurement-sales' ||
                     sol.id === 'garage' ||
                     sol.id === 'real-estate' ||
                     sol.id === 'website-creation') && (

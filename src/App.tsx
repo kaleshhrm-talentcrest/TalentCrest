@@ -8,6 +8,7 @@ import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
 import { ModuleExplorer } from './components/ModuleExplorer';
 import { Navbar } from './components/Navbar';
+import { OfferFlyingBanner } from './components/OfferFlyingBanner';
 import { QuickNavigator } from './components/QuickNavigator';
 import {
   CountrySpotlight,
@@ -42,10 +43,11 @@ export default function App() {
     'compliance',
     'finance',
   ]);
-  const [selectedVerticals, setSelectedVerticals] = useState<string[]>(['tallyprime']);
+  const [selectedVerticals, setSelectedVerticals] = useState<string[]>(['accounting-finance']);
   const [selectedCountry, setSelectedCountry] = useState<string>('Qatar');
   const [selectedCurrency, setSelectedCurrency] = useState<string>('QAR');
   const [selectedTeamSize, setSelectedTeamSize] = useState<string>('51–200');
+  const [offerClaimed, setOfferClaimed] = useState<boolean>(false);
 
   const navigateToId = useCallback((id: string) => {
     const el = document.getElementById(id);
@@ -145,6 +147,14 @@ export default function App() {
     navigateToId('demo-form');
   };
 
+  const handleClaimOffer = () => {
+    setOfferClaimed(true);
+    setSelectedVerticals((prev) =>
+      prev.includes('website-creation') ? prev : [...prev, 'website-creation']
+    );
+    navigateToId('demo-form');
+  };
+
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen flex flex-col bg-[#040B14] text-slate-100">
@@ -155,6 +165,8 @@ export default function App() {
         />
 
         <main className="flex-1">
+          <OfferFlyingBanner onClaimOffer={handleClaimOffer} />
+
           <HeroSection
             onBookDemo={() => navigateToId('demo-form')}
             onExploreModules={() => navigateToId('core-erp')}
@@ -209,6 +221,7 @@ export default function App() {
             onCurrencyChange={setSelectedCurrency}
             teamSize={selectedTeamSize}
             onTeamSizeChange={setSelectedTeamSize}
+            offerClaimed={offerClaimed}
           />
         </main>
 

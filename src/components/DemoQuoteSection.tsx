@@ -16,6 +16,7 @@ interface DemoQuoteSectionProps {
   onCurrencyChange: (currency: string) => void;
   teamSize?: string;
   onTeamSizeChange?: (size: string) => void;
+  offerClaimed?: boolean;
 }
 
 interface ProposalReceipt {
@@ -56,6 +57,7 @@ export function DemoQuoteSection({
   onCurrencyChange,
   teamSize: controlledTeamSize,
   onTeamSizeChange,
+  offerClaimed = false,
 }: DemoQuoteSectionProps) {
   const [companyName, setCompanyName] = useState('');
   const [contactName, setContactName] = useState('');
@@ -101,10 +103,16 @@ export function DemoQuoteSection({
 
   const buildFallbackReceipt = (): ProposalReceipt => {
     const totalScope = selectedCoreModules.length + selectedVerticals.length;
-    const hasCustom = selectedVerticals.includes('customised');
-    const hasTally = selectedVerticals.includes('tallyprime');
+    const hasCustom =
+      selectedVerticals.includes('website-creation') || selectedVerticals.includes('customised');
+    const hasTally =
+      selectedVerticals.includes('accounting-finance') ||
+      selectedVerticals.includes('tallyprime') ||
+      selectedCoreModules.includes('accounting');
     const hasCompliance =
-      selectedCoreModules.includes('compliance') || selectedCoreModules.includes('payroll');
+      selectedCoreModules.includes('compliance') ||
+      selectedCoreModules.includes('payroll') ||
+      selectedVerticals.includes('hr-payroll');
 
     let baseWeeks = 2;
     if (totalScope >= 5) baseWeeks += 1;
@@ -356,6 +364,26 @@ export function DemoQuoteSection({
           </SlideReveal>
         </div>
 
+        {offerClaimed && !receipt && (
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mt-8 rounded-2xl border border-amber-400/35 bg-amber-400/10 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+          >
+            <div>
+              <p className="text-xs sm:text-sm font-bold text-amber-300">
+                One-Time Offer Selected · ERP Software Starting <span className="font-mono tabular-nums">1,999 QAR</span> · Website Design <span className="font-mono tabular-nums">999 QAR</span>
+              </p>
+              <p className="mt-0.5 text-xs text-slate-200">
+                One-time payment <span aria-hidden="true">·</span> No yearly renewal fee <span aria-hidden="true">·</span> No subscription fee <span aria-hidden="true">·</span> No hidden cost
+              </p>
+            </div>
+            <span className="text-xs font-semibold text-emerald-300 whitespace-nowrap shrink-0">
+              Offer Applied to Request
+            </span>
+          </motion.div>
+        )}
+
         <AnimatePresence mode="wait">
         {receipt ? (
           <motion.div
@@ -511,7 +539,7 @@ export function DemoQuoteSection({
                 <div className="flex items-center justify-between gap-4 pb-4 border-b border-slate-800">
                   <div>
                     <h3 className="font-display text-lg font-bold text-white">
-                      01. Core ERP Suites ({selectedCoreModules.length}/12)
+                      01. Core ERP Suites ({selectedCoreModules.length}/{ERP_CATEGORIES.length})
                     </h3>
                     <p className="text-xs text-slate-400">
                       Select the core operational departments to activate
@@ -522,7 +550,7 @@ export function DemoQuoteSection({
                     onClick={onSelectAllCoreModules}
                     className="px-3 py-1.5 text-xs font-semibold text-cyan-300 bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
-                    Select All 12
+                    Select All {ERP_CATEGORIES.length}
                   </button>
                 </div>
 
