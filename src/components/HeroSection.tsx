@@ -67,18 +67,17 @@ export function HeroSection({
                 className="mt-2.5 block font-bold leading-tight text-slate-100"
                 style={{ fontSize: 'clamp(1.35rem, 2.35vw, 2.35rem)', textWrap: 'balance' }}
               >
-                Business Management Solution Software
+                All-in-one Business Management ERP Software
               </span>
             </h1>
 
             <p className="mt-4 font-display text-lg sm:text-xl xl:text-[1.35rem] font-semibold text-cyan-200 leading-snug max-w-2xl">
-              Unify Operations, Payroll, Compliance &amp; Vertical Software in One Platform
+              One Platform. Every Part of Your Business.
             </p>
 
             <p className="mt-3 text-sm sm:text-base xl:text-[1.05rem] text-slate-300 leading-relaxed max-w-2xl">
-              Replace disconnected spreadsheets and siloed tools with one unified ERP covering HR, Payroll,
-              Projects, Quotations, Procurement, QAR Finance, Fleet, Self-Service, and nine specialized
-              industry solutions.
+              Smart software for HR, finance, sales, operations and more, built to help you work faster
+              and grow with confidence.
             </p>
 
             {/* Animated Limited-Time Offer Badge */}
@@ -114,14 +113,16 @@ export function HeroSection({
                     <BadgePercent className="w-5 h-5 sm:w-6 sm:h-6" />
                   </motion.span>
                   <span className="min-w-0">
-                    <span className="block font-display text-lg sm:text-2xl font-extrabold tracking-tight text-amber-300 leading-tight">
+                    <span className="block font-display text-sm sm:text-base font-extrabold tracking-tight text-amber-300 leading-tight">
                       Up to 75% OFF — Limited-Time Offer
                     </span>
-                    <span className="mt-1 block text-xs sm:text-base font-bold text-white leading-snug">
-                      Complete ERP Software &amp; Custom Website Design Services
+                    <span className="mt-1 block font-display text-base sm:text-xl font-bold text-white leading-snug">
+                      Run Your Business, Not Your Spreadsheets
                     </span>
-                    <span className="mt-1 block text-xs sm:text-sm font-medium text-amber-100/90 leading-snug">
-                      HRM · Procurement &amp; Sales · Garage · Real Estate ERP · Business Websites
+                    <span className="mt-1.5 block text-xs sm:text-sm font-medium text-amber-100/90 leading-relaxed">
+                      Disconnected systems slow you down. TalentCrest brings your people, money, customers
+                      and assets together in one place, so you spend less time chasing information and more
+                      time making decisions.
                     </span>
                   </span>
                 </span>
