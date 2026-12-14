@@ -96,7 +96,7 @@ function getNotificationRecipient(): string {
   if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(configured)) {
     return configured;
   }
-  return 'kaleshhrm@gmail.com';
+  return 'talentcrestmanagement@gmail.com';
 }
 
 interface DeliveryResult {
@@ -209,7 +209,15 @@ async function notifyDemoBooking(record: StoredInquiry): Promise<DeliveryResult>
 
     if (!result.ok) {
       console.error(`Resend API error (${result.status}):`, result.bodyText);
-      return { delivered: false, reason: `provider_error_${result.status}` };
+      if (result.status === 403) {
+        console.error(
+          `[Hint] Resend sandbox sender (onboarding@resend.dev) can only send to the Resend account owner's email. Verify a domain in Resend + set RESEND_FROM_EMAIL, or use a RESEND_API_KEY created under ${recipient}.`
+        );
+      }
+      return {
+        delivered: false,
+        reason: result.status === 403 ? 'sender_domain_unverified' : `provider_error_${result.status}`,
+      };
     }
 
     console.info(`[Demo Booking Notification Sent] ref=${record.referenceId} company=${record.companyName}`);
@@ -395,6 +403,7 @@ async function startServer() {
           ? 'Tailored ERP proposal brief generated and demo notification sent.'
           : 'Tailored ERP proposal brief generated.',
         emailDelivered: delivery.delivered,
+        deliveryReason: delivery.delivered ? undefined : delivery.reason,
         receipt: record,
       });
     } catch (err) {

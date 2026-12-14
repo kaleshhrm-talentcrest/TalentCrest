@@ -350,11 +350,11 @@ export function DemoQuoteSection({
                 |
               </span>
               <a
-                href="mailto:hr@aljameh.com"
+                href="mailto:talentcrestmanagement@gmail.com"
                 className="inline-flex items-center gap-2.5 text-sm font-semibold text-white hover:text-cyan-300 transition-colors whitespace-nowrap"
               >
                 <Mail className="w-4 h-4 text-indigo-400 shrink-0" />
-                <span>hr@aljameh.com</span>
+                <span>talentcrestmanagement@gmail.com</span>
               </a>
             </div>
             <p className="inline-flex items-start gap-2 text-xs text-slate-300">
@@ -412,22 +412,34 @@ export function DemoQuoteSection({
                   <p className={`mt-1.5 text-xs ${emailDelivered ? 'text-emerald-300' : 'text-amber-300'}`}>
                     {emailDelivered
                       ? 'Our demo desk has been notified by email and will contact you shortly.'
-                      : 'Proposal reference recorded. For immediate priority scheduling, call +974 7729 9495 or email hr@aljameh.com.'}
+                      : 'Proposal reference recorded. For immediate priority scheduling, call +974 7729 9495 or email talentcrestmanagement@gmail.com.'}
                   </p>
                 </div>
               </div>
 
               <div className="flex flex-wrap items-center gap-3 shrink-0">
                 {!emailDelivered && (
-                  <a
-                    href={`mailto:hr@aljameh.com?subject=${encodeURIComponent(
-                      `TalentCrest Live Demo Request — ${receipt.companyName} (${receipt.referenceId})`
-                    )}&body=${encodeURIComponent(buildProposalText(receipt))}`}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-cyan-200 bg-cyan-500/15 border border-cyan-500/40 hover:bg-cyan-500/25 rounded-lg transition-colors whitespace-nowrap shrink-0"
-                  >
-                    <Mail className="w-3.5 h-3.5 text-cyan-300" />
-                    Email Demo Desk
-                  </a>
+                  <>
+                    <a
+                      href={`https://wa.me/97477299495?text=${encodeURIComponent(
+                        buildProposalText(receipt)
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-emerald-200 bg-emerald-500/15 border border-emerald-500/40 hover:bg-emerald-500/25 rounded-lg transition-colors whitespace-nowrap shrink-0"
+                    >
+                      Send via WhatsApp
+                    </a>
+                    <a
+                      href={`mailto:talentcrestmanagement@gmail.com?subject=${encodeURIComponent(
+                        `TalentCrest Live Demo Request — ${receipt.companyName} (${receipt.referenceId})`
+                      )}&body=${encodeURIComponent(buildProposalText(receipt))}`}
+                      className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-cyan-200 bg-cyan-500/15 border border-cyan-500/40 hover:bg-cyan-500/25 rounded-lg transition-colors whitespace-nowrap shrink-0"
+                    >
+                      <Mail className="w-3.5 h-3.5 text-cyan-300" />
+                      Email Demo Desk
+                    </a>
+                  </>
                 )}
                 <button
                   type="button"

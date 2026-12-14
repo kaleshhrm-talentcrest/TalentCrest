@@ -40,11 +40,11 @@ export function Footer({ onNavigate }: FooterProps) {
                   +974 7729 9495
                 </a>
                 <a
-                  href="mailto:hr@aljameh.com"
+                  href="mailto:talentcrestmanagement@gmail.com"
                   className="inline-flex items-center gap-2 hover:text-cyan-300 transition-colors"
                 >
                   <Mail className="w-3.5 h-3.5 text-cyan-400" />
-                  hr@aljameh.com
+                  talentcrestmanagement@gmail.com
                 </a>
               </div>
               <p className="mt-3 inline-flex items-start gap-2 text-xs text-slate-300">
