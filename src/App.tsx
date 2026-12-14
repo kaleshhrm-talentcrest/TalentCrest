@@ -6,6 +6,7 @@ import { ComparisonMatrix } from './components/ComparisonMatrix';
 import { DemoQuoteSection } from './components/DemoQuoteSection';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
+import { LogoSelectorStudio, type LogoConceptId } from './components/BrandLogos';
 import { ModuleExplorer } from './components/ModuleExplorer';
 import { Navbar } from './components/Navbar';
 import { OfferFlyingBanner } from './components/OfferFlyingBanner';
@@ -48,6 +49,7 @@ export default function App() {
   const [selectedCurrency, setSelectedCurrency] = useState<string>('QAR');
   const [selectedTeamSize, setSelectedTeamSize] = useState<string>('51–200');
   const [offerClaimed, setOfferClaimed] = useState<boolean>(false);
+  const [previewLogoId, setPreviewLogoId] = useState<LogoConceptId | null>('crest');
 
   const navigateToId = useCallback((id: string) => {
     const el = document.getElementById(id);
@@ -162,10 +164,16 @@ export default function App() {
           onBookDemo={() => navigateToId('demo-form')}
           onNavigate={navigateToId}
           activeSectionId={activeSectionId}
+          logoVariant={previewLogoId}
         />
 
         <main className="flex-1">
           <OfferFlyingBanner onClaimOffer={handleClaimOffer} />
+
+          <LogoSelectorStudio
+            selectedId={previewLogoId}
+            onSelect={setPreviewLogoId}
+          />
 
           <HeroSection
             onBookDemo={() => navigateToId('demo-form')}
@@ -225,7 +233,7 @@ export default function App() {
           />
         </main>
 
-        <Footer onNavigate={navigateToId} />
+        <Footer onNavigate={navigateToId} logoVariant={previewLogoId} />
 
         {/* Subtle Back-to-Top Control */}
         <AnimatePresence>
