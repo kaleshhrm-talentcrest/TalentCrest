@@ -372,7 +372,7 @@ export function DemoQuoteSection({
           >
             <div>
               <p className="text-xs sm:text-sm font-bold text-amber-300">
-                One-Time Offer Selected · ERP Software Starting <span className="font-mono tabular-nums">1,999 QAR</span> · Website Design <span className="font-mono tabular-nums">999 QAR</span>
+                One-Time Offer Selected · ERP Software Starting <span className="font-mono tabular-nums">999 QAR</span> · Website Design <span className="font-mono tabular-nums">999 QAR</span> · Freelance HRM Service <span className="font-mono tabular-nums">999 QAR</span>
               </p>
               <p className="mt-0.5 text-xs text-slate-200">
                 One-time payment <span aria-hidden="true">·</span> No yearly renewal fee <span aria-hidden="true">·</span> No subscription fee <span aria-hidden="true">·</span> No hidden cost

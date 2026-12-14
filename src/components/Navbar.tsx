@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
+import { TalentCrestMark, type LogoConceptId } from './BrandLogos';
 
 interface NavbarProps {
   onBookDemo: () => void;
   onNavigate?: (sectionId: string) => void;
   activeSectionId?: string;
+  logoVariant?: LogoConceptId | null;
 }
 
 const NAV_LINKS = [
@@ -36,6 +38,7 @@ export function Navbar({
   onBookDemo,
   onNavigate,
   activeSectionId = 'top',
+  logoVariant = null,
 }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { scrollYProgress } = useScroll();
@@ -61,9 +64,10 @@ export function Navbar({
         <a
           href="#top"
           onClick={(e) => handleAnchorClick(e, '#top')}
-          className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded"
+          className="inline-flex items-center gap-2.5 font-display text-lg sm:text-xl font-extrabold tracking-tight text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded"
         >
-          TalentCrest
+          {logoVariant && <TalentCrestMark variant={logoVariant} className="w-7 h-7 shrink-0" />}
+          <span>TalentCrest</span>
         </a>
 
         {/* Zone 2: Concise single-line text navigation links */}

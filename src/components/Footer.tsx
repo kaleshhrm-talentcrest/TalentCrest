@@ -1,11 +1,13 @@
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { SlideReveal } from './ScrollSlideEffects';
+import { TalentCrestMark, type LogoConceptId } from './BrandLogos';
 
 interface FooterProps {
   onNavigate?: (sectionId: string) => void;
+  logoVariant?: LogoConceptId | null;
 }
 
-export function Footer({ onNavigate }: FooterProps) {
+export function Footer({ onNavigate, logoVariant = null }: FooterProps) {
   const handleAnchor = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     if (!onNavigate) return;
     e.preventDefault();
@@ -21,9 +23,10 @@ export function Footer({ onNavigate }: FooterProps) {
               <a
                 href="#top"
                 onClick={(e) => handleAnchor(e, 'top')}
-                className="font-display text-xl font-extrabold text-white tracking-tight"
+                className="inline-flex items-center gap-2.5 font-display text-xl font-extrabold text-white tracking-tight"
               >
-                TalentCrest
+                {logoVariant && <TalentCrestMark variant={logoVariant} className="w-7 h-7 shrink-0" />}
+                <span>TalentCrest</span>
               </a>
               <p className="mt-3 text-sm text-slate-400 leading-relaxed max-w-sm">
                 All-in-One Enterprise Management ERP &amp; Business Software Suite built for high-accountability
@@ -61,7 +64,7 @@ export function Footer({ onNavigate }: FooterProps) {
               </p>
               <p className="mt-1.5 text-xs text-slate-500">
                 Labour Law No. 14 Compliant <span aria-hidden="true">·</span> WPS SIF Ready{' '}
-                <span aria-hidden="true">·</span> Multi-Currency QAR / AED / KWD / OMR / INR
+                <span aria-hidden="true">·</span> Multi-Branch &amp; Multi-User Login (Zero Extra Cost &amp; No Subscription Fee)
               </p>
             </div>
 

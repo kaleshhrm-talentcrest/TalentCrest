@@ -21,7 +21,7 @@ export function OfferFlyingBanner({ onClaimOffer }: OfferFlyingBannerProps) {
 
   return (
     <section
-      aria-label="Special one-time ownership offer for ERP Software and Website Design"
+      aria-label="Special one-time ownership offer for ERP Software, Website Design, and Freelance HRM Service"
       className="relative z-20 bg-[#040B14] pt-3 pb-1 sm:pt-4 sm:pb-2 px-3 sm:px-6 lg:px-10 xl:px-14 2xl:px-16"
     >
       <motion.div
@@ -96,9 +96,9 @@ export function OfferFlyingBanner({ onClaimOffer }: OfferFlyingBannerProps) {
             </button>
           </div>
 
-          {/* Center: Crisp Dual Pricing Lockup (Tight Display Numerals, Zero Overlap) */}
-          <div className="flex flex-wrap sm:flex-nowrap items-center gap-y-2 gap-x-5 sm:gap-x-7 lg:justify-center">
-            <div className="flex items-baseline gap-2.5">
+          {/* Center: Crisp Triple Pricing Lockup (Tight Display Numerals, Zero Overlap) */}
+          <div className="flex flex-wrap items-center gap-y-2 gap-x-4 xl:gap-x-6 lg:justify-center">
+            <div className="flex items-baseline gap-2">
               <span className="text-xs sm:text-sm font-semibold text-slate-200 whitespace-nowrap">
                 ERP Software
               </span>
@@ -106,7 +106,7 @@ export function OfferFlyingBanner({ onClaimOffer }: OfferFlyingBannerProps) {
                 Starting
               </span>
               <span className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-amber-300 tabular-nums whitespace-nowrap">
-                1,999 QAR
+                999 QAR
               </span>
             </div>
 
@@ -115,11 +115,25 @@ export function OfferFlyingBanner({ onClaimOffer }: OfferFlyingBannerProps) {
               className="hidden sm:block h-5 w-px bg-slate-700/80 shrink-0"
             />
 
-            <div className="flex items-baseline gap-2.5">
+            <div className="flex items-baseline gap-2">
               <span className="text-xs sm:text-sm font-semibold text-slate-200 whitespace-nowrap">
                 Website Design
               </span>
               <span className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-cyan-300 tabular-nums whitespace-nowrap">
+                999 QAR
+              </span>
+            </div>
+
+            <span
+              aria-hidden="true"
+              className="hidden sm:block h-5 w-px bg-slate-700/80 shrink-0"
+            />
+
+            <div className="flex items-baseline gap-2">
+              <span className="text-xs sm:text-sm font-semibold text-slate-200 whitespace-nowrap">
+                Freelance HRM Service
+              </span>
+              <span className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-emerald-300 tabular-nums whitespace-nowrap">
                 999 QAR
               </span>
             </div>
