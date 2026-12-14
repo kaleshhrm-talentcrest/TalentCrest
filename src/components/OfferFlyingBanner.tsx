@@ -6,13 +6,12 @@ interface OfferFlyingBannerProps {
 }
 
 const OWNERSHIP_GUARANTEES = [
-  'Multiple Branch & Multiple User Login Included',
-  'Zero Extra Cost',
-  'No Subscription Fee',
   'One-Time Payment',
   'No Yearly Renewal Fee',
+  'No Subscription Fee',
   'No Hidden Cost',
   'Lifetime License Ownership',
+  'Dedicated Onboarding & Support',
 ];
 
 const EASE_OUT = [0.16, 1, 0.3, 1] as const;
@@ -81,7 +80,7 @@ export function OfferFlyingBanner({ onClaimOffer }: OfferFlyingBannerProps) {
                   Special Lifetime Ownership Offer
                 </p>
                 <p className="text-[11px] sm:text-xs text-slate-300 leading-tight mt-0.5">
-                  Multi-branch &amp; multi-user login included — zero extra cost or subscription fee
+                  Direct enterprise pricing with zero recurring lock-in
                 </p>
               </div>
             </div>

@@ -240,14 +240,6 @@ export function HeroSection({
               Explore All Modules
             </motion.button>
           </div>
-
-          <p className="mt-4 text-xs sm:text-[13px] font-medium text-slate-300 leading-relaxed">
-            <span className="text-emerald-300 font-semibold">Multiple Branch &amp; Multiple User Login</span>{' '}
-            <span aria-hidden="true" className="text-slate-500 mx-1">·</span>{' '}
-            <span>Without Any Extra Cost</span>{' '}
-            <span aria-hidden="true" className="text-slate-500 mx-1">·</span>{' '}
-            <span>No Subscription Fee</span>
-          </p>
         </motion.div>
       </div>
     </section>

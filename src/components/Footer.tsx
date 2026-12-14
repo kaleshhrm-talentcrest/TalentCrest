@@ -61,7 +61,7 @@ export function Footer({ onNavigate }: FooterProps) {
               </p>
               <p className="mt-1.5 text-xs text-slate-500">
                 Labour Law No. 14 Compliant <span aria-hidden="true">·</span> WPS SIF Ready{' '}
-                <span aria-hidden="true">·</span> Multi-Branch &amp; Multi-User Login (Zero Extra Cost &amp; No Subscription Fee)
+                <span aria-hidden="true">·</span> Multi-Currency QAR / AED / KWD / OMR / INR
               </p>
             </div>
 

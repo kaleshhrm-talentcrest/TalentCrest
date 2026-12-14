@@ -332,8 +332,8 @@ export function DemoQuoteSection({
               Configure Your Suite &amp; Receive an Instant Rollout Brief
             </h2>
             <p className="mt-3 text-base text-slate-300 leading-relaxed">
-              Select the Core ERP modules and specialized software products your organization requires—with
-              multiple branch &amp; multiple user logins included at zero extra cost and no subscription fee.
+              Select the Core ERP modules and specialized software products your organization requires.
+              Submit your details for an immediate tailored architecture summary and live walkthrough booking.
             </p>
           </SlideReveal>
 
@@ -375,8 +375,7 @@ export function DemoQuoteSection({
                 One-Time Offer Selected · ERP Software Starting <span className="font-mono tabular-nums">1,999 QAR</span> · Website Design <span className="font-mono tabular-nums">999 QAR</span>
               </p>
               <p className="mt-0.5 text-xs text-slate-200">
-                Multiple branch &amp; multiple user login included <span aria-hidden="true">·</span> Without any extra cost{' '}
-                <span aria-hidden="true">·</span> No subscription fee <span aria-hidden="true">·</span> No yearly renewal
+                One-time payment <span aria-hidden="true">·</span> No yearly renewal fee <span aria-hidden="true">·</span> No subscription fee <span aria-hidden="true">·</span> No hidden cost
               </p>
             </div>
             <span className="text-xs font-semibold text-emerald-300 whitespace-nowrap shrink-0">

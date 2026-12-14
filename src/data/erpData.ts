@@ -2001,10 +2001,4 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
     coreSuite: 'CRM, Fleet management & asset custody tracking',
     enterpriseBundle: 'Real Estate, Garage, Manpower, Fleet & Custom Websites',
   },
-  {
-    capability: 'Multiple Branches & User Logins',
-    spreadsheets: 'Per-user seat fees & paid multi-branch add-ons',
-    coreSuite: 'Multiple branch & user logins at zero extra cost',
-    enterpriseBundle: 'Unlimited branch & role access with no subscription fee',
-  },
 ];
