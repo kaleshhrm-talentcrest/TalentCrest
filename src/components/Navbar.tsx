@@ -1,13 +1,11 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
-import { TalentCrestMark, type LogoConceptId } from './BrandLogos';
 
 interface NavbarProps {
   onBookDemo: () => void;
   onNavigate?: (sectionId: string) => void;
   activeSectionId?: string;
-  logoVariant?: LogoConceptId | null;
 }
 
 const NAV_LINKS = [
@@ -38,7 +36,6 @@ export function Navbar({
   onBookDemo,
   onNavigate,
   activeSectionId = 'top',
-  logoVariant = null,
 }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { scrollYProgress } = useScroll();
@@ -58,16 +55,20 @@ export function Navbar({
   };
 
   return (
-    <header className="sticky top-0 z-40 h-14 sm:h-16 bg-[#040B14]/92 backdrop-blur-md border-b border-slate-800/80">
+    <header className="sticky top-0 z-40 h-16 sm:h-20 bg-[#040B14]/92 backdrop-blur-md border-b border-slate-800/80">
       <div className="w-full max-w-[1800px] mx-auto h-full px-3 sm:px-6 lg:px-10 xl:px-14 flex items-center justify-between gap-2 sm:gap-6">
-        {/* Zone 1: Single text element wordmark */}
+        {/* Zone 1: Brand logo lockup blended seamlessly into header background */}
         <a
           href="#top"
           onClick={(e) => handleAnchorClick(e, '#top')}
-          className="inline-flex items-center gap-2.5 font-display text-lg sm:text-xl font-extrabold tracking-tight text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded"
+          aria-label="TalentCrest Management Solutions — Home"
+          className="inline-flex items-center shrink-0 rounded-lg transition-transform hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
         >
-          {logoVariant && <TalentCrestMark variant={logoVariant} className="w-7 h-7 shrink-0" />}
-          <span>TalentCrest</span>
+          <img
+            src="/assets/aistudio/TalentCrest_Growth_Crest_Logo_0f84e23d.png"
+            alt="TalentCrest Management Solutions"
+            className="h-11 sm:h-14 md:h-16 w-auto object-contain select-none [filter:invert(1)_hue-rotate(180deg)_brightness(1.18)_saturate(1.25)_drop-shadow(0_2px_10px_rgba(34,211,238,0.18))]"
+          />
         </a>
 
         {/* Zone 2: Concise single-line text navigation links */}

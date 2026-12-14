@@ -1,13 +1,11 @@
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { SlideReveal } from './ScrollSlideEffects';
-import { TalentCrestMark, type LogoConceptId } from './BrandLogos';
 
 interface FooterProps {
   onNavigate?: (sectionId: string) => void;
-  logoVariant?: LogoConceptId | null;
 }
 
-export function Footer({ onNavigate, logoVariant = null }: FooterProps) {
+export function Footer({ onNavigate }: FooterProps) {
   const handleAnchor = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     if (!onNavigate) return;
     e.preventDefault();
@@ -23,10 +21,14 @@ export function Footer({ onNavigate, logoVariant = null }: FooterProps) {
               <a
                 href="#top"
                 onClick={(e) => handleAnchor(e, 'top')}
-                className="inline-flex items-center gap-2.5 font-display text-xl font-extrabold text-white tracking-tight"
+                aria-label="TalentCrest Management Solutions — Back to top"
+                className="inline-flex items-center rounded-lg transition-transform hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
               >
-                {logoVariant && <TalentCrestMark variant={logoVariant} className="w-7 h-7 shrink-0" />}
-                <span>TalentCrest</span>
+                <img
+                  src="/assets/aistudio/TalentCrest_Growth_Crest_Logo_0f84e23d.png"
+                  alt="TalentCrest Management Solutions"
+                  className="h-16 sm:h-20 w-auto object-contain select-none [filter:invert(1)_hue-rotate(180deg)_brightness(1.18)_saturate(1.25)_drop-shadow(0_4px_14px_rgba(34,211,238,0.18))]"
+                />
               </a>
               <p className="mt-3 text-sm text-slate-400 leading-relaxed max-w-sm">
                 All-in-One Enterprise Management ERP &amp; Business Software Suite built for high-accountability

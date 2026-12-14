@@ -162,7 +162,6 @@ export default function App() {
           onBookDemo={() => navigateToId('demo-form')}
           onNavigate={navigateToId}
           activeSectionId={activeSectionId}
-          logoVariant="crest"
         />
 
         <main className="flex-1">
@@ -226,7 +225,7 @@ export default function App() {
           />
         </main>
 
-        <Footer onNavigate={navigateToId} logoVariant="crest" />
+        <Footer onNavigate={navigateToId} />
 
         {/* Subtle Back-to-Top Control */}
         <AnimatePresence>
