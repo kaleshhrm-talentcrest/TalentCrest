@@ -218,7 +218,10 @@ export function DemoQuoteSection({
       notes: notes.trim(),
     });
 
-    const sendViaFormSubmit = async (targetReceipt: ProposalReceipt): Promise<boolean> => {
+    const sendViaWeb3Forms = async (targetReceipt: ProposalReceipt): Promise<boolean> => {
+      const accessKey = (import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined)?.trim();
+      if (!accessKey) return false;
+
       const coreNames = targetReceipt.coreModules
         .map((id) => ERP_CATEGORIES.find((c) => c.id === id)?.name ?? id)
         .join(', ');
@@ -228,6 +231,51 @@ export function DemoQuoteSection({
 
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 10000);
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          signal: controller.signal,
+          body: JSON.stringify({
+            access_key: accessKey,
+            subject: `New TalentCrest Live Demo Booking — ${targetReceipt.companyName} (${targetReceipt.referenceId})`,
+            from_name: targetReceipt.contactName,
+            replyto: targetReceipt.workEmail,
+            reference: targetReceipt.referenceId,
+            company: targetReceipt.companyName,
+            email: targetReceipt.workEmail,
+            phone: targetReceipt.phone,
+            location: `${targetReceipt.country} · ${targetReceipt.industry}`,
+            scope: `${targetReceipt.teamSize} Staff · ${targetReceipt.currency} · ${targetReceipt.deployment}`,
+            recommended_edition: `${targetReceipt.recommendedEdition} (${targetReceipt.estimatedRolloutWeeks} Weeks)`,
+            core_erp_suites: coreNames || 'None',
+            specialized_solutions: verticalNames || 'None',
+            notes: notes.trim() || 'None',
+          }),
+        });
+        if (!res.ok) return false;
+        const data = (await res.json().catch(() => null)) as { success?: boolean } | null;
+        return data?.success === true;
+      } catch {
+        return false;
+      } finally {
+        clearTimeout(timer);
+      }
+    };
+
+    const sendViaFormSubmit = async (targetReceipt: ProposalReceipt): Promise<boolean> => {
+      const coreNames = targetReceipt.coreModules
+        .map((id) => ERP_CATEGORIES.find((c) => c.id === id)?.name ?? id)
+        .join(', ');
+      const verticalNames = targetReceipt.verticalSolutions
+        .map((id) => VERTICAL_SOLUTIONS.find((v) => v.id === id)?.name ?? id)
+        .join(', ');
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 25000);
       try {
         const res = await fetch('https://formsubmit.co/ajax/talentcrestmanagement@gmail.com', {
           method: 'POST',
@@ -262,6 +310,11 @@ export function DemoQuoteSection({
       } finally {
         clearTimeout(timer);
       }
+    };
+
+    const deliverFallbackEmail = async (targetReceipt: ProposalReceipt): Promise<boolean> => {
+      if (await sendViaWeb3Forms(targetReceipt)) return true;
+      return sendViaFormSubmit(targetReceipt);
     };
 
     const postDemoRequest = async () => {
@@ -323,20 +376,20 @@ export function DemoQuoteSection({
       }
 
       if (response.ok && payload?.receipt) {
-        const delivered = Boolean(payload.emailDelivered) || (await sendViaFormSubmit(payload.receipt));
+        const delivered = Boolean(payload.emailDelivered) || (await deliverFallbackEmail(payload.receipt));
         setEmailDelivered(delivered);
         setReceipt(payload.receipt);
         return;
       }
 
-      // If endpoint is unreachable/non-JSON (e.g., static hosting or Cloudflare Workers assets), deliver via FormSubmit
+      // If endpoint is unreachable/non-JSON (e.g., static hosting or Cloudflare Workers assets), deliver via Web3Forms/FormSubmit
       const fallbackReceipt = buildFallbackReceipt();
-      const delivered = await sendViaFormSubmit(fallbackReceipt);
+      const delivered = await deliverFallbackEmail(fallbackReceipt);
       setEmailDelivered(delivered);
       setReceipt(fallbackReceipt);
     } catch {
       const fallbackReceipt = buildFallbackReceipt();
-      const delivered = await sendViaFormSubmit(fallbackReceipt);
+      const delivered = await deliverFallbackEmail(fallbackReceipt);
       setEmailDelivered(delivered);
       setReceipt(fallbackReceipt);
     } finally {
