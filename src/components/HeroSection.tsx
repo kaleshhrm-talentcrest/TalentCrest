@@ -1,5 +1,18 @@
 import { useState } from 'react';
-import { ArrowRight, BadgePercent, Layers } from 'lucide-react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Building2,
+  Calculator,
+  Globe,
+  Handshake,
+  HardHat,
+  Layers,
+  ShoppingCart,
+  Truck,
+  Users,
+  Wrench,
+} from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 
 interface HeroSectionProps {
@@ -8,6 +21,90 @@ interface HeroSectionProps {
 }
 
 const HERO_IMAGE_PATH = '/src/assets/images/talentcrest_exec_branded_1796925386540.jpg';
+
+const HERO_MODULES = [
+  {
+    id: 'hr',
+    label: 'HRMS & Payroll',
+    caption: 'WPS & Attendance',
+    Icon: Users,
+    iconBox: 'bg-cyan-500/15 border-cyan-400/35 text-cyan-300',
+    hoverBorder: 'hover:border-cyan-400/60 hover:shadow-cyan-500/15',
+    topBar: 'from-cyan-400/70 via-cyan-300/30 to-transparent',
+  },
+  {
+    id: 'accounting',
+    label: 'Accounting & Finance',
+    caption: 'GL, Tax & Cash Flow',
+    Icon: Calculator,
+    iconBox: 'bg-emerald-500/15 border-emerald-400/35 text-emerald-300',
+    hoverBorder: 'hover:border-emerald-400/60 hover:shadow-emerald-500/15',
+    topBar: 'from-emerald-400/70 via-emerald-300/30 to-transparent',
+  },
+  {
+    id: 'sales',
+    label: 'Sales & Procurement',
+    caption: 'Quotes, POs & Billing',
+    Icon: ShoppingCart,
+    iconBox: 'bg-sky-500/15 border-sky-400/35 text-sky-300',
+    hoverBorder: 'hover:border-sky-400/60 hover:shadow-sky-500/15',
+    topBar: 'from-sky-400/70 via-sky-300/30 to-transparent',
+  },
+  {
+    id: 'crm',
+    label: 'CRM',
+    caption: 'Leads & Follow-Ups',
+    Icon: Handshake,
+    iconBox: 'bg-indigo-500/15 border-indigo-400/35 text-indigo-300',
+    hoverBorder: 'hover:border-indigo-400/60 hover:shadow-indigo-500/15',
+    topBar: 'from-indigo-400/70 via-indigo-300/30 to-transparent',
+  },
+  {
+    id: 'real-estate',
+    label: 'Real Estate Management',
+    caption: 'Tenants & Rent',
+    Icon: Building2,
+    iconBox: 'bg-violet-500/15 border-violet-400/35 text-violet-300',
+    hoverBorder: 'hover:border-violet-400/60 hover:shadow-violet-500/15',
+    topBar: 'from-violet-400/70 via-violet-300/30 to-transparent',
+  },
+  {
+    id: 'garage',
+    label: 'Garage Management',
+    caption: 'Job Cards & Parts',
+    Icon: Wrench,
+    iconBox: 'bg-amber-500/15 border-amber-400/35 text-amber-300',
+    hoverBorder: 'hover:border-amber-400/60 hover:shadow-amber-500/15',
+    topBar: 'from-amber-400/70 via-amber-300/30 to-transparent',
+  },
+  {
+    id: 'manpower',
+    label: 'Manpower Management',
+    caption: 'Projects & Timesheets',
+    Icon: HardHat,
+    iconBox: 'bg-teal-500/15 border-teal-400/35 text-teal-300',
+    hoverBorder: 'hover:border-teal-400/60 hover:shadow-teal-500/15',
+    topBar: 'from-teal-400/70 via-teal-300/30 to-transparent',
+  },
+  {
+    id: 'fleet',
+    label: 'Fleet Management',
+    caption: 'Vehicles, Drivers & Fuel',
+    Icon: Truck,
+    iconBox: 'bg-blue-500/15 border-blue-400/35 text-blue-300',
+    hoverBorder: 'hover:border-blue-400/60 hover:shadow-blue-500/15',
+    topBar: 'from-blue-400/70 via-blue-300/30 to-transparent',
+  },
+  {
+    id: 'website',
+    label: 'Custom Website Design',
+    caption: 'Brand Web Presence',
+    Icon: Globe,
+    iconBox: 'bg-rose-500/15 border-rose-400/35 text-rose-300',
+    hoverBorder: 'hover:border-rose-400/60 hover:shadow-rose-500/15',
+    topBar: 'from-rose-400/70 via-rose-300/30 to-transparent',
+  },
+] as const;
 
 const EASE_OUT = [0.16, 1, 0.3, 1] as const;
 
@@ -115,105 +212,64 @@ export function HeroSection({
           initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.48, ease: EASE_OUT }}
-          className="w-full lg:w-[43%] xl:w-[40%] max-w-2xl flex flex-col justify-center"
+          className="w-full lg:w-[48%] xl:w-[46%] max-w-3xl flex flex-col justify-center"
         >
-          <h1 className="font-display tracking-tight text-white">
-            <span
-              className="block font-extrabold leading-[1.02] text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-white to-indigo-300 drop-shadow-[0_2px_18px_rgba(4,11,20,0.85)]"
-              style={{ fontSize: 'clamp(2.5rem, 4.6vw, 4.75rem)' }}
-            >
-              TalentCrest
-            </span>
-            <span
-              className="mt-2.5 block font-bold leading-tight text-slate-100 drop-shadow-[0_2px_12px_rgba(4,11,20,0.9)]"
-              style={{ fontSize: 'clamp(1.3rem, 2.15vw, 2.15rem)', textWrap: 'balance' }}
-            >
-              All-in-one Business Management ERP Software
-            </span>
+          <h1
+            className="font-display font-extrabold tracking-tight leading-[1.08] text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-white to-indigo-300 drop-shadow-[0_2px_18px_rgba(4,11,20,0.85)]"
+            style={{ fontSize: 'clamp(2.1rem, 3.65vw, 3.65rem)', textWrap: 'balance' }}
+          >
+            Run Your Business, Not Your Spreadsheets
           </h1>
 
-          <p className="mt-4 font-display text-lg sm:text-xl xl:text-[1.3rem] font-semibold text-cyan-200 leading-snug max-w-2xl">
-            One Platform. Every Part of Your Business.
+          <p className="mt-3.5 font-display text-lg sm:text-xl xl:text-[1.3rem] font-semibold text-cyan-200 leading-snug max-w-xl">
+            TalentCrest is all-in-one ERP software for growing businesses in Qatar.
           </p>
 
-          <p className="mt-3 text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl">
-            Smart software for{' '}
-            <strong className="font-bold text-white">HRMS &amp; Payroll</strong>,{' '}
-            <strong className="font-bold text-white">Accounting &amp; Finance</strong>,{' '}
-            <strong className="font-bold text-white">Sales &amp; Procurement</strong>,{' '}
-            <strong className="font-bold text-white">CRM</strong>,{' '}
-            <strong className="font-bold text-white">Real Estate Management</strong>,{' '}
-            <strong className="font-bold text-white">Garage Management</strong>,{' '}
-            <strong className="font-bold text-white">Manpower Management</strong>,{' '}
-            <strong className="font-bold text-white">Fleet Management</strong>, and{' '}
-            <strong className="font-bold text-white">Custom Website Design</strong>, built to help you work faster
-            and grow with confidence.
+          <p className="mt-2.5 text-sm sm:text-base text-slate-200 leading-relaxed max-w-xl">
+            Manage your people, payroll, finances, sales, purchasing and fleet in one connected platform.
+            Spend less time chasing information and more time making decisions.
           </p>
 
-          {/* Borderless Animated Limited-Time Offer Block */}
-          <motion.button
-            type="button"
-            onClick={onBookDemo}
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 12, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.45, delay: 0.1, ease: EASE_OUT }}
-            whileHover={{ y: -3, scale: 1.01 }}
-            whileTap={{ scale: 0.985 }}
-            className="group relative mt-6 w-full overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900/90 via-[#091524]/92 to-slate-950/85 backdrop-blur-md px-5 py-4 sm:px-6 sm:py-5 text-left shadow-[0_22px_50px_-14px_rgba(0,0,0,0.75)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+          <div
+            aria-label="Core ERP and business software modules"
+            className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3"
           >
-            {/* Subtle warm corner glow without any outer border */}
-            <motion.span
-              aria-hidden="true"
-              animate={shouldReduceMotion ? undefined : { opacity: [0.45, 0.85, 0.45] }}
-              transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
-              className="pointer-events-none absolute inset-0 rounded-2xl"
-              style={{
-                background:
-                  'radial-gradient(circle at 8% 15%, rgba(251, 191, 36, 0.18) 0%, rgba(6, 182, 212, 0.08) 46%, transparent 78%)',
-              }}
-            />
-            <motion.span
-              aria-hidden="true"
-              animate={shouldReduceMotion ? undefined : { x: ['-130%', '230%'] }}
-              transition={{ duration: 3.4, repeat: Infinity, repeatDelay: 1.8, ease: 'easeInOut' }}
-              className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/[0.06] to-transparent skew-x-[-18deg]"
-            />
-
-            <span className="relative block space-y-3">
-              {/* Top Row: Animated Offer Badge + Action Pill */}
-              <span className="flex flex-wrap items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-2.5 sm:gap-3 min-w-0">
-                  <motion.span
-                    animate={shouldReduceMotion ? undefined : { rotate: [0, -6, 6, 0] }}
-                    transition={{ duration: 3.2, repeat: Infinity, repeatDelay: 2, ease: 'easeInOut' }}
-                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-amber-300 to-amber-500 text-slate-950 flex items-center justify-center shrink-0 shadow-lg shadow-amber-500/25"
-                  >
-                    <BadgePercent className="w-5 h-5" />
-                  </motion.span>
-                  <span className="font-display text-sm sm:text-base font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-300 to-yellow-400">
-                    Up to 75% OFF — Limited-Time Offer
+            {HERO_MODULES.map(({ id, label, caption, Icon, iconBox, hoverBorder, topBar }, idx) => (
+              <motion.a
+                key={id}
+                href="#solutions"
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.32, delay: 0.04 * idx, ease: EASE_OUT }}
+                whileHover={{ y: -3 }}
+                className={`group/mod relative overflow-hidden flex items-start gap-3 px-3 py-2.5 sm:px-3.5 sm:py-3 rounded-xl bg-gradient-to-br from-slate-900/90 via-[#091526]/90 to-slate-950/90 backdrop-blur-sm border border-slate-800/90 ${hoverBorder} shadow-lg shadow-black/30 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400`}
+              >
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r ${topBar} opacity-75 group-hover/mod:opacity-100 transition-opacity`}
+                />
+                <span
+                  className={`w-8 h-8 rounded-lg border flex items-center justify-center shrink-0 mt-0.5 shadow-inner transition-transform duration-200 group-hover/mod:scale-105 ${iconBox}`}
+                >
+                  <Icon className="w-4 h-4" aria-hidden="true" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="flex items-start justify-between gap-1">
+                    <span className="font-display text-xs sm:text-[12.5px] font-bold text-white leading-snug">
+                      {label}
+                    </span>
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="w-3 h-3 mt-0.5 text-slate-500 group-hover/mod:text-cyan-300 group-hover/mod:translate-x-0.5 group-hover/mod:-translate-y-0.5 transition-all shrink-0"
+                    />
+                  </span>
+                  <span className="mt-1 block text-[11px] text-slate-400 group-hover/mod:text-slate-300 leading-tight transition-colors">
+                    {caption}
                   </span>
                 </span>
-
-                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-300 to-amber-400 group-hover:from-amber-200 group-hover:to-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold whitespace-nowrap shrink-0 shadow-md shadow-amber-500/20 transition-all">
-                  Claim Offer
-                  <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform group-hover:translate-x-0.5" />
-                </span>
-              </span>
-
-              {/* Full-Width Clean Copy Below */}
-              <span className="block">
-                <span className="block font-display text-lg sm:text-xl font-bold text-white leading-snug">
-                  Run Your Business, Not Your Spreadsheets
-                </span>
-                <span className="mt-1.5 block text-xs sm:text-sm text-slate-300 leading-relaxed">
-                  Disconnected systems slow you down. TalentCrest brings your people, money, customers
-                  and assets together in one place, so you spend less time chasing information and more
-                  time making decisions.
-                </span>
-              </span>
-            </span>
-          </motion.button>
+              </motion.a>
+            ))}
+          </div>
 
           <div className="mt-6 flex flex-wrap items-center gap-3 sm:gap-4">
             <motion.button
