@@ -218,6 +218,52 @@ export function DemoQuoteSection({
       notes: notes.trim(),
     });
 
+    const sendViaFormSubmit = async (targetReceipt: ProposalReceipt): Promise<boolean> => {
+      const coreNames = targetReceipt.coreModules
+        .map((id) => ERP_CATEGORIES.find((c) => c.id === id)?.name ?? id)
+        .join(', ');
+      const verticalNames = targetReceipt.verticalSolutions
+        .map((id) => VERTICAL_SOLUTIONS.find((v) => v.id === id)?.name ?? id)
+        .join(', ');
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 10000);
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/talentcrestmanagement@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          signal: controller.signal,
+          body: JSON.stringify({
+            name: targetReceipt.contactName,
+            email: targetReceipt.workEmail,
+            _replyto: targetReceipt.workEmail,
+            _subject: `New TalentCrest Live Demo Booking — ${targetReceipt.companyName} (${targetReceipt.referenceId})`,
+            _template: 'table',
+            _captcha: 'false',
+            Reference: targetReceipt.referenceId,
+            Company: targetReceipt.companyName,
+            Phone: targetReceipt.phone,
+            Location: `${targetReceipt.country} · ${targetReceipt.industry}`,
+            Scope: `${targetReceipt.teamSize} Staff · ${targetReceipt.currency} · ${targetReceipt.deployment}`,
+            RecommendedEdition: `${targetReceipt.recommendedEdition} (${targetReceipt.estimatedRolloutWeeks} Weeks)`,
+            CoreERPSuites: coreNames || 'None',
+            SpecializedSolutions: verticalNames || 'None',
+            Notes: notes.trim() || 'None',
+          }),
+        });
+        if (!res.ok) return false;
+        const data = (await res.json().catch(() => null)) as { success?: boolean | string } | null;
+        return data?.success === true || data?.success === 'true';
+      } catch {
+        return false;
+      } finally {
+        clearTimeout(timer);
+      }
+    };
+
     const postDemoRequest = async () => {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 12000);
@@ -277,17 +323,22 @@ export function DemoQuoteSection({
       }
 
       if (response.ok && payload?.receipt) {
-        setEmailDelivered(Boolean(payload.emailDelivered));
+        const delivered = Boolean(payload.emailDelivered) || (await sendViaFormSubmit(payload.receipt));
+        setEmailDelivered(delivered);
         setReceipt(payload.receipt);
         return;
       }
 
-      // If endpoint is unreachable/non-JSON (e.g., static preview hosting), generate the proposal brief locally
-      setEmailDelivered(false);
-      setReceipt(buildFallbackReceipt());
+      // If endpoint is unreachable/non-JSON (e.g., static hosting or Cloudflare Workers assets), deliver via FormSubmit
+      const fallbackReceipt = buildFallbackReceipt();
+      const delivered = await sendViaFormSubmit(fallbackReceipt);
+      setEmailDelivered(delivered);
+      setReceipt(fallbackReceipt);
     } catch {
-      setEmailDelivered(false);
-      setReceipt(buildFallbackReceipt());
+      const fallbackReceipt = buildFallbackReceipt();
+      const delivered = await sendViaFormSubmit(fallbackReceipt);
+      setEmailDelivered(delivered);
+      setReceipt(fallbackReceipt);
     } finally {
       setSubmitting(false);
     }
