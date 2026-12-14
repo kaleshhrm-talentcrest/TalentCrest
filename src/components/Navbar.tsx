@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
+import { TalentCrestLogo } from './TalentCrestLogo';
 
 interface NavbarProps {
   onBookDemo: () => void;
@@ -55,20 +56,16 @@ export function Navbar({
   };
 
   return (
-    <header className="sticky top-0 z-40 h-16 sm:h-20 bg-[#040B14]/92 backdrop-blur-md border-b border-slate-800/80">
+    <header className="sticky top-0 z-40 h-[74px] sm:h-[88px] md:h-[94px] bg-[#040B14]/92 backdrop-blur-md border-b border-slate-800/80">
       <div className="w-full max-w-[1800px] mx-auto h-full px-3 sm:px-6 lg:px-10 xl:px-14 flex items-center justify-between gap-2 sm:gap-6">
         {/* Zone 1: Brand logo lockup blended seamlessly into header background */}
         <a
           href="#top"
           onClick={(e) => handleAnchorClick(e, '#top')}
           aria-label="TalentCrest Management Solutions — Home"
-          className="inline-flex items-center shrink-0 rounded-lg transition-transform hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+          className="inline-flex items-center shrink-0 rounded-lg py-1 transition-transform hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
         >
-          <img
-            src="/assets/aistudio/TalentCrest_Growth_Crest_Logo_0f84e23d.png"
-            alt="TalentCrest Management Solutions"
-            className="h-11 sm:h-14 md:h-16 w-auto object-contain select-none [filter:invert(1)_hue-rotate(180deg)_brightness(1.18)_saturate(1.25)_drop-shadow(0_2px_10px_rgba(34,211,238,0.18))]"
-          />
+          <TalentCrestLogo variant="navbar" />
         </a>
 
         {/* Zone 2: Concise single-line text navigation links */}
