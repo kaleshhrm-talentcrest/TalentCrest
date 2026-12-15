@@ -44,6 +44,9 @@ const CURRENCIES = ['QAR', 'KWD', 'OMR', 'AED', 'INR', 'SAR', 'USD'];
 const DEPLOYMENTS = ['Cloud SaaS', 'Private Cloud / On-Premise'];
 
 const DEMO_BG_IMAGE = '/src/assets/images/hr_onboarding_meeting_1796412279989.jpg';
+const WEB3FORMS_ACCESS_KEY =
+  (import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined)?.trim() ||
+  '51cf59c6-ea03-4691-bfe7-fb6fcabac83f';
 
 export function DemoQuoteSection({
   selectedCoreModules,
@@ -203,196 +206,71 @@ export function DemoQuoteSection({
       return;
     }
 
-    const requestBody = JSON.stringify({
-      companyName: trimmedCompany,
-      contactName: trimmedContact,
-      workEmail: trimmedEmail,
+    const proposalReceipt = buildFallbackReceipt();
+    const coreNames = proposalReceipt.coreModules
+      .map((id) => ERP_CATEGORIES.find((c) => c.id === id)?.name ?? id)
+      .join(', ');
+    const verticalNames = proposalReceipt.verticalSolutions
+      .map((id) => VERTICAL_SOLUTIONS.find((v) => v.id === id)?.name ?? id)
+      .join(', ');
+
+    const web3Payload = {
+      access_key: WEB3FORMS_ACCESS_KEY,
+      subject: 'New Website Enquiry — TalentCrest (www.talentcrest.online)',
+      from_name: 'TalentCrest Website',
+      replyto: trimmedEmail,
+      company_name: trimmedCompany,
+      name: trimmedContact,
+      email: trimmedEmail,
       phone: trimmedPhone,
       country,
       industry,
-      teamSize,
+      team_size: teamSize,
       currency,
-      deployment,
-      coreModules: selectedCoreModules,
-      verticalSolutions: selectedVerticals,
+      preferred_deployment: deployment,
       notes: notes.trim(),
-    });
-
-    const sendViaWeb3Forms = async (targetReceipt: ProposalReceipt): Promise<boolean> => {
-      const accessKey = (import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined)?.trim();
-      if (!accessKey) return false;
-
-      const coreNames = targetReceipt.coreModules
-        .map((id) => ERP_CATEGORIES.find((c) => c.id === id)?.name ?? id)
-        .join(', ');
-      const verticalNames = targetReceipt.verticalSolutions
-        .map((id) => VERTICAL_SOLUTIONS.find((v) => v.id === id)?.name ?? id)
-        .join(', ');
-
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 10000);
-      try {
-        const res = await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-          },
-          signal: controller.signal,
-          body: JSON.stringify({
-            access_key: accessKey,
-            subject: `New TalentCrest Live Demo Booking — ${targetReceipt.companyName} (${targetReceipt.referenceId})`,
-            from_name: targetReceipt.contactName,
-            replyto: targetReceipt.workEmail,
-            reference: targetReceipt.referenceId,
-            company: targetReceipt.companyName,
-            email: targetReceipt.workEmail,
-            phone: targetReceipt.phone,
-            location: `${targetReceipt.country} · ${targetReceipt.industry}`,
-            scope: `${targetReceipt.teamSize} Staff · ${targetReceipt.currency} · ${targetReceipt.deployment}`,
-            recommended_edition: `${targetReceipt.recommendedEdition} (${targetReceipt.estimatedRolloutWeeks} Weeks)`,
-            core_erp_suites: coreNames || 'None',
-            specialized_solutions: verticalNames || 'None',
-            notes: notes.trim() || 'None',
-          }),
-        });
-        if (!res.ok) return false;
-        const data = (await res.json().catch(() => null)) as { success?: boolean } | null;
-        return data?.success === true;
-      } catch {
-        return false;
-      } finally {
-        clearTimeout(timer);
-      }
-    };
-
-    const sendViaFormSubmit = async (targetReceipt: ProposalReceipt): Promise<boolean> => {
-      const coreNames = targetReceipt.coreModules
-        .map((id) => ERP_CATEGORIES.find((c) => c.id === id)?.name ?? id)
-        .join(', ');
-      const verticalNames = targetReceipt.verticalSolutions
-        .map((id) => VERTICAL_SOLUTIONS.find((v) => v.id === id)?.name ?? id)
-        .join(', ');
-
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 25000);
-      try {
-        const res = await fetch('https://formsubmit.co/ajax/talentcrestmanagement@gmail.com', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-          },
-          signal: controller.signal,
-          body: JSON.stringify({
-            name: targetReceipt.contactName,
-            email: targetReceipt.workEmail,
-            _replyto: targetReceipt.workEmail,
-            _subject: `New TalentCrest Live Demo Booking — ${targetReceipt.companyName} (${targetReceipt.referenceId})`,
-            _template: 'table',
-            _captcha: 'false',
-            Reference: targetReceipt.referenceId,
-            Company: targetReceipt.companyName,
-            Phone: targetReceipt.phone,
-            Location: `${targetReceipt.country} · ${targetReceipt.industry}`,
-            Scope: `${targetReceipt.teamSize} Staff · ${targetReceipt.currency} · ${targetReceipt.deployment}`,
-            RecommendedEdition: `${targetReceipt.recommendedEdition} (${targetReceipt.estimatedRolloutWeeks} Weeks)`,
-            CoreERPSuites: coreNames || 'None',
-            SpecializedSolutions: verticalNames || 'None',
-            Notes: notes.trim() || 'None',
-          }),
-        });
-        if (!res.ok) return false;
-        const data = (await res.json().catch(() => null)) as { success?: boolean | string } | null;
-        return data?.success === true || data?.success === 'true';
-      } catch {
-        return false;
-      } finally {
-        clearTimeout(timer);
-      }
-    };
-
-    const deliverFallbackEmail = async (targetReceipt: ProposalReceipt): Promise<boolean> => {
-      if (await sendViaWeb3Forms(targetReceipt)) return true;
-      return sendViaFormSubmit(targetReceipt);
-    };
-
-    const postDemoRequest = async () => {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 12000);
-      try {
-        return await fetch('/api/demo-requests', {
-          method: 'POST',
-          credentials: 'same-origin',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-          },
-          body: requestBody,
-          signal: controller.signal,
-        });
-      } finally {
-        clearTimeout(timer);
-      }
+      reference_id: proposalReceipt.referenceId,
+      core_erp_suites: coreNames || 'None',
+      specialized_solutions: verticalNames || 'None',
+      recommended_edition: `${proposalReceipt.recommendedEdition} (${proposalReceipt.estimatedRolloutWeeks} Weeks)`,
     };
 
     setSubmitting(true);
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
+
     try {
-      let response: Response;
-      try {
-        response = await postDemoRequest();
-      } catch {
-        await new Promise((resolve) => setTimeout(resolve, 500));
-        response = await postDemoRequest();
-      }
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        signal: controller.signal,
+        body: JSON.stringify(web3Payload),
+      });
 
-      if (response.status >= 500) {
-        await new Promise((resolve) => setTimeout(resolve, 500));
-        response = await postDemoRequest();
-      }
+      const data = (await response.json().catch(() => null)) as {
+        success?: boolean;
+        message?: string;
+      } | null;
 
-      const rawText = await response.text();
-      let payload: {
-        error?: string;
-        emailDelivered?: boolean;
-        receipt?: ProposalReceipt;
-      } | null = null;
-
-      if (rawText) {
-        try {
-          payload = JSON.parse(rawText) as {
-            error?: string;
-            emailDelivered?: boolean;
-            receipt?: ProposalReceipt;
-          };
-        } catch {
-          payload = null;
-        }
-      }
-
-      if (payload && response.status >= 400 && response.status < 500) {
-        setErrorMessage(payload.error ?? 'Unable to process request. Please check your entries.');
+      if (!response.ok || data?.success !== true) {
+        setErrorMessage(
+          data?.message ||
+            'Unable to send your enquiry right now. Please try again or contact +974 7729 9495.'
+        );
         return;
       }
 
-      if (response.ok && payload?.receipt) {
-        const delivered = Boolean(payload.emailDelivered) || (await deliverFallbackEmail(payload.receipt));
-        setEmailDelivered(delivered);
-        setReceipt(payload.receipt);
-        return;
-      }
-
-      // If endpoint is unreachable/non-JSON (e.g., static hosting or Cloudflare Workers assets), deliver via Web3Forms/FormSubmit
-      const fallbackReceipt = buildFallbackReceipt();
-      const delivered = await deliverFallbackEmail(fallbackReceipt);
-      setEmailDelivered(delivered);
-      setReceipt(fallbackReceipt);
+      setEmailDelivered(true);
+      setReceipt(proposalReceipt);
     } catch {
-      const fallbackReceipt = buildFallbackReceipt();
-      const delivered = await deliverFallbackEmail(fallbackReceipt);
-      setEmailDelivered(delivered);
-      setReceipt(fallbackReceipt);
+      setErrorMessage(
+        'Network error while sending your enquiry. Please check your connection and try again.'
+      );
     } finally {
+      clearTimeout(timer);
       setSubmitting(false);
     }
   };
